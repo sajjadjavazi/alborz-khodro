@@ -48,3 +48,6 @@ Lovable (Claude plugin) evaluated 2026-11-30: not used for v1 (React SPA, Lovabl
 - Official press car images and official Fownix logo (see D31, D32).
 - Hero reflection loads the car image a second time (lazy); could be replaced by a pre-baked reflection if bytes matter.
 - Credit line for CC BY-SA car photos still pending (see Stage 02 item).
+
+- [Stage 05] Contact form must pre-select the service from ?service=<slug> (services page links already pass it). Verify after the form exists.
+- [Stage 04] Equipment pages show ImageSlot until scene images G2-G5 are generated; brands page models list is one model per brand (full list is a Todo note).

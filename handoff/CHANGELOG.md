@@ -72,3 +72,6 @@
 ## Stage 03e: car photos from Sajjad
 - Rewrote web/scripts/process-cars.mjs (slug to file map, avif/png/webp/jpg, mirror Fownix, manual plate quads, pixel-level body mask, uniform canvas) and added scripts/cars-sheet.mjs, scripts/shots-03e.mjs.
 - Regenerated all 8 images in web/src/assets/cars/. CarCard floor shadow and Hero reflection aligned to the 84% ground line.
+
+## Stage 04: inner pages
+- Rebuilt services, equipment hub, equipment detail template, brands and about pages; ServiceCard got a cta option; added scripts/shots-04.mjs.

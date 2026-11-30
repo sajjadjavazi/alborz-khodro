@@ -1,7 +1,7 @@
 # HANDOFF — current state (update at the end of EVERY session)
 
 ## Status
-- Current stage: **Stage 03e DONE** (next: Stage 04)
+- Current stage: **Stage 04 DONE** (next: Stage 05)
 - Last updated: 2026-11-30 by Claude Code, Stage 03c completed.
 - Repo: https://github.com/sajjadjavazi/alborz-khodro (private; first push done in Stage 01).
 - Local URL: http://localhost:4321 (`cd web && npm run dev`); specimen at /dev/fonts/
@@ -32,9 +32,11 @@
   - **Sajjad: please download** professional press images into `web/../assets-source/cars/<slug>.jpg` (3/4 front, facing left, ≥1600px, clean/studio background, no watermark), then run `npm run cars` in web/. Not downloadable by me: no direct files found. Models: `chery-tiggo-8-pro`, `geely-monjaro`, `haval-h6`, `jac-j7`, `exeed-txl`, `dongfeng-aeolus-ax7`, `baic-x55`, `fownix-fx` (Chery Omoda 5). Places to look (not verified as downloadable): Geely global Monjaro page https://global.geely.com/en/models/monjaro and Geely PR (geely.global.pr@geely.com); https://www.carz.com.my/webview/2025/11/2026-chery-tiggo-8-pro-debuts-in-china-fifth-gen-model-two-exterior-styles and https://www.dubicars.com/new-cars/chery/tiggo-8-pro-max/images (Chery); Iranian importer sites (mvmco.ir unreachable from here). Netcarshow has no pages for these Chinese brands.
 - [x] Stage 03e car photos: all 8 cars now come from Sajjad's files (map in web/scripts/process-cars.mjs, notes in assets-source/cars/SOURCES.md). Same canvas 1600x1067 (3:2 kept for the cards), car width 82%, centred, tyres on 84% ground line, all face left (Fownix mirrored), plate covered, no halos. Card floor shadow and hero reflection moved to the new ground line. Hero = Monjaro. QA: qa/screenshots/03e/ (sheet.jpg, models, brands, hero at 375 and 1440); re-run with node scripts/shots-03e.mjs against preview on 4322.
   - Notes: JAC J7 source is only 500px so its file is 742px wide (upscale capped at 1.3x, slightly soft on retina). BAIC X55 and Dongfeng were cut out locally (edges look clean). Monjaro keeps a faint baked shadow patch under the bumper.
+- [x] Stage 04 inner pages: /services/ (cards link to /contact/?service=<slug>#form, CtaBand), /equipment/ hub (+ why block), /equipment/[slug]/ x4 (problem, what it does, benefits, steps, FAQ + FAQPage schema, related, CTA; image = ImageSlot until scenes G2-G5 exist), /brands/ (note + CTA), /about/ (story lorem Todo, values, standards, stats Todo). Breadcrumbs + BreadcrumbList come from PageLayout. lint:copy OK, 15 pages, no horizontal scroll at 375. QA: qa/screenshots/04/ (node scripts/shots-04.mjs).
+  - Stage 05 must read ?service= in the contact form and pre-select the matching service (see BACKLOG).
 
 ## Next step
-**Run Stage 04 (effort: Medium).**
+**Run Stage 05 (effort: Medium).**
 
 ## Open questions (for Sajjad / client)
 1. «تعمیرگاه مجاز» claim — confirm with client before using on site (legal). Until then: «تخصصی».

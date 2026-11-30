@@ -1,17 +1,67 @@
 ---
+import { Image } from 'astro:assets';
 import PageLayout from '../../layouts/PageLayout.astro';
-import Wip from '../../components/Wip.astro';
 import Section from '../../components/Section.astro';
+import ImageSlot from '../../components/ImageSlot.astro';
+import StepList from '../../components/StepList.astro';
+import FaqList from '../../components/FaqList.astro';
+import EquipmentCard from '../../components/EquipmentCard.astro';
+import Icon from '../../components/icons/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { equipment } from '../../data/equipment';
+import { scenes } from '../../data/scenes';
 import { faqSchema } from '../../lib/schema';
 export function getStaticPaths() {
   return equipment.map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
 const { item } = Astro.props;
+const scene = scenes[item.scene];
+const related = equipment.filter((e) => e.slug !== item.slug).slice(0, 3);
 ---
 <PageLayout title={item.title} seoTitle={item.seo.title} description={item.seo.description} intro={item.short} crumbs={[{ label: 'تجهیزات', href: '/equipment/' }]} jsonLd={[faqSchema(item.faq)]}>
-  <Section>
-    <p class="max-w-2xl text-steel-300">{item.problem}</p>
+  <Section class="!pt-6 md:!pt-10">
+    <p dir="ltr" lang="en" class="mb-6 text-start text-sm font-bold tracking-[0.25em] text-red-400">{item.titleEn.toUpperCase()}</p>
+    <div class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+      <div class="grid gap-6">
+        <div>
+          <h2 class="text-[length:var(--text-h2)]">مشکل چیست؟</h2>
+          <p class="mt-3 text-steel-300">{item.problem}</p>
+        </div>
+        <div>
+          <h2 class="text-[length:var(--text-h2)]">این دستگاه چه می‌کند؟</h2>
+          <p class="mt-3 text-steel-300">{item.howItWorks}</p>
+        </div>
+      </div>
+      <div class="overflow-hidden rounded-xl">
+        {scene
+          ? <Image src={scene} alt={item.title} widths={[480, 800, 1200]} sizes="(min-width:768px) 45vw, 92vw" class="aspect-video w-full object-cover" loading="eager" />
+          : <ImageSlot label={`تصویر ${item.title}`} ratio="16/9" icon="engine" class="w-full" />}
+      </div>
+    </div>
   </Section>
-  <Wip note="صفحهٔ کامل این دستگاه در مرحلهٔ ۴ ساخته می‌شود." />
+
+  <Section tone="deep" heading="چه سودی برای شما دارد؟" id="benefits">
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {item.benefits.map((b) => (
+        <li class="glass flex items-center gap-3 rounded-lg p-4">
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-red-600 text-white"><Icon name="check" size={18} /></span>
+          <span class="font-bold">{b}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section heading="مراحل کار" id="process">
+    <StepList steps={item.steps} />
+  </Section>
+
+  <Section tone="deep" heading="پرسش‌های متداول" id="faq">
+    <FaqList items={item.faq} class="max-w-3xl" />
+  </Section>
+
+  <Section heading="تجهیزات دیگر" id="related">
+    <div class="grid gap-4 md:grid-cols-3 md:gap-6">{related.map((e) => <EquipmentCard item={e} />)}</div>
+  </Section>
+
+  <CtaBand title={`برای ${item.title} مشاوره بگیرید`} />
 </PageLayout>

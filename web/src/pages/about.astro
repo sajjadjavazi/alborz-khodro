@@ -1,7 +1,56 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import Wip from '../components/Wip.astro';
+import Section from '../components/Section.astro';
+import GlassCard from '../components/GlassCard.astro';
+import StatGrid from '../components/StatGrid.astro';
+import Todo from '../components/Todo.astro';
+import Icon from '../components/icons/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { lorem } from '../data/lorem';
+import { TODO } from '../data/types';
+const values = [
+  { icon: 'wrench', t: 'تخصص', d: 'تمرکز ما فقط روی خودروهای چینی است؛ از موتور و جلوبندی تا برق و بدنه.' },
+  { icon: 'shield', t: 'شفافیت', d: 'پیش از هر تعمیر، عیب و هزینه را به زبان ساده برای شما توضیح می‌دهیم.' },
+  { icon: 'gauge', t: 'تجهیزات روز', d: 'دستگاه‌های مدرن عیب‌یابی و شستشو، جای حدس‌وگمان را می‌گیرند.' },
+  { icon: 'box', t: 'قطعات اورجینال', d: 'قطعهٔ مناسب هر مدل، با اطمینان از اصالت آن.' },
+];
+const standards = ['شنیدن شرح مشکل از زبان شما پیش از هر اقدام', 'عیب‌یابی با دستگاه، نه حدس', 'اعلام هزینه و تأیید شما پیش از شروع تعمیر', 'استفاده از قطعهٔ مناسب و اصل'];
+const stats = [
+  { value: TODO, label: 'خودروی تعمیرشده' }, { value: TODO, label: 'سال تجربه' },
+  { value: TODO, label: 'مشتری راضی' }, { value: TODO, label: 'برند تحت پوشش' },
+];
 ---
 <PageLayout title="درباره ما" seoTitle="درباره البرز خودرو" description="البرز خودرو، تعمیرگاه تخصصی خودروهای چینی در فردیس با تجهیزات مدرن؛ آشنایی با تعمیرگاه و تیم ما." intro="تجربهٔ کیفیت با تکنولوژی روز دنیا.">
-  <Wip note="داستان تعمیرگاه، ارزش‌ها و آمار در مرحلهٔ ۴ اضافه می‌شود." />
+  <Section heading="داستان ما" eyebrow="البرز خودرو">
+    <div class="max-w-3xl space-y-4 text-lg text-steel-300">
+      <p>البرز خودرو یک تعمیرگاه تخصصی خودروهای چینی در فردیس، استان البرز است که با دستگاه‌های پیشرفته و مدرن، عیب‌یابی و سرویس را دقیق و شفاف انجام می‌دهد.</p>
+      <Todo block>{lorem.long}</Todo>
+    </div>
+  </Section>
+
+  <Section tone="deep" heading="ارزش‌های ما" id="values">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((v) => (
+        <GlassCard class="flex flex-col gap-3 p-6">
+          <span class="grid size-12 place-items-center rounded-md bg-red-600/90 text-white"><Icon name={v.icon} size={26} /></span>
+          <h3 class="text-[length:var(--text-h3)]">{v.t}</h3>
+          <p class="text-sm text-steel-300">{v.d}</p>
+        </GlassCard>
+      ))}
+    </div>
+  </Section>
+
+  <Section heading="استانداردهای کار" id="standards" intro="روش کار ما بر چند اصل ساده استوار است.">
+    <ul class="grid max-w-3xl gap-3">
+      {standards.map((s) => (
+        <li class="glass flex items-center gap-3 rounded-lg p-4"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-red-600 text-white"><Icon name="check" size={18} /></span><span>{s}</span></li>
+      ))}
+      <li><Todo block>گواهی‌ها و استانداردهای رسمی تعمیرگاه (در صورت وجود) پس از تأیید کارفرما اضافه می‌شود.</Todo></li>
+    </ul>
+  </Section>
+
+  <Section tone="deep" heading="البرز خودرو در یک نگاه" id="stats">
+    <StatGrid items={stats} />
+  </Section>
+  <CtaBand />
 </PageLayout>

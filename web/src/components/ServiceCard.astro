@@ -1,12 +1,13 @@
 ---
 import Icon from './icons/Icon.astro';
 import type { Service } from '../data/services';
-// Compact glass tile: icon + title (short description optional for the full services page).
-interface Props { service: Service; class?: string; href?: string; showText?: boolean }
-const { service, class: className = '', href = '/services/', showText = false } = Astro.props;
+// Compact glass tile: icon + title (short description + consultation link optional for the full services page).
+interface Props { service: Service; class?: string; href?: string; showText?: boolean; cta?: boolean }
+const { service, class: className = '', href = '/services/', showText = false, cta = false } = Astro.props;
 ---
 <a href={href} class:list={['glass glass-hover press group flex flex-col gap-3 rounded-lg p-4 md:p-5', className]}>
   <span class="grid size-12 place-items-center rounded-md bg-red-600/90 text-white shadow-[var(--shadow-glow-red)]"><Icon name={service.icon} size={26} /></span>
   <h3 class="text-base font-bold leading-snug md:text-lg">{service.title}</h3>
   {showText && <p class="text-sm text-steel-300">{service.short}</p>}
+  {cta && <span class="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-bold text-red-400">درخواست مشاوره <Icon name="arrow-left" size={16} class="transition group-hover:-translate-x-1" /></span>}
 </a>

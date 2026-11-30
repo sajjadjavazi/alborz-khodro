@@ -2,14 +2,34 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import Section from '../../components/Section.astro';
 import EquipmentCard from '../../components/EquipmentCard.astro';
+import GlassCard from '../../components/GlassCard.astro';
+import Icon from '../../components/icons/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { equipment } from '../../data/equipment';
 const [lead, ...rest] = equipment;
+const why = [
+  { icon: 'scan', t: 'عیب‌یابی دقیق', d: 'وقتی عیب با دستگاه دیده شود، نیازی به حدس و تعویض آزمایشی قطعه نیست.' },
+  { icon: 'shield', t: 'تعمیر بدون هزینهٔ اضافی', d: 'فقط قطعهٔ معیوب تعمیر یا تعویض می‌شود و هزینه پیش از شروع کار با شما مشخص می‌شود.' },
+  { icon: 'gauge', t: 'نتیجهٔ قابل‌اتکا', d: 'کار با ابزار مناسب، تکرارپذیر است و به تجربهٔ یک نفر وابسته نیست.' },
+];
 ---
 <PageLayout title="تجهیزات تخصصی" seoTitle="تجهیزات تخصصی تعمیرگاه" description="دستگاه‌های پیشرفته البرز خودرو: شبیه‌ساز جاده، رسوب‌زدای کانال روغن موتور، کاتالیزشور و رادیاتورشور." intro="مجهز به دستگاه‌های پیشرفته و مدرن، برای عیب‌یابی دقیق و تعمیر بدون هزینهٔ اضافی.">
   <Section>
     <div class="grid gap-4 md:gap-6">
       <EquipmentCard item={lead} large />
-      <div class="grid gap-6 md:grid-cols-3">{rest.map((e) => <EquipmentCard item={e} />)}</div>
+      <div class="grid gap-4 md:grid-cols-3 md:gap-6">{rest.map((e) => <EquipmentCard item={e} />)}</div>
     </div>
   </Section>
+  <Section tone="deep" heading="چرا تجهیزات مهم است؟" eyebrow="فرق تعمیر امروزی با حدس‌وگمان">
+    <div class="grid gap-4 md:grid-cols-3">
+      {why.map((w) => (
+        <GlassCard class="flex flex-col gap-3 p-6">
+          <span class="grid size-12 place-items-center rounded-md bg-red-600/90 text-white"><Icon name={w.icon} size={26} /></span>
+          <h3 class="text-[length:var(--text-h3)]">{w.t}</h3>
+          <p class="text-steel-300">{w.d}</p>
+        </GlassCard>
+      ))}
+    </div>
+  </Section>
+  <CtaBand />
 </PageLayout>
