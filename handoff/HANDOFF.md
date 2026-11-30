@@ -1,7 +1,7 @@
 # HANDOFF — current state (update at the end of EVERY session)
 
 ## Status
-- Current stage: **Stage 04 DONE** (next: Stage 05)
+- Current stage: **Stage 05 DONE** (next: Stage 06)
 - Last updated: 2026-11-30 by Claude Code, Stage 03c completed.
 - Repo: https://github.com/sajjadjavazi/alborz-khodro (private; first push done in Stage 01).
 - Local URL: http://localhost:4321 (`cd web && npm run dev`); specimen at /dev/fonts/
@@ -34,9 +34,12 @@
   - Notes: JAC J7 source is only 500px so its file is 742px wide (upscale capped at 1.3x, slightly soft on retina). BAIC X55 and Dongfeng were cut out locally (edges look clean). Monjaro keeps a faint baked shadow patch under the bumper.
 - [x] Stage 04 inner pages: /services/ (cards link to /contact/?service=<slug>#form, CtaBand), /equipment/ hub (+ why block), /equipment/[slug]/ x4 (problem, what it does, benefits, steps, FAQ + FAQPage schema, related, CTA; image = ImageSlot until scenes G2-G5 exist), /brands/ (note + CTA), /about/ (story lorem Todo, values, standards, stats Todo). Breadcrumbs + BreadcrumbList come from PageLayout. lint:copy OK, 15 pages, no horizontal scroll at 375. QA: qa/screenshots/04/ (node scripts/shots-04.mjs).
   - Stage 05 must read ?service= in the contact form and pre-select the matching service (see BACKLOG).
+- [x] Stage 05 contact + form + PHP + FAQ/privacy/404. /contact/ cards (Todo where data missing), route buttons (Neshan/Balad/Google from site.geo, Todo until set; no iframe), ContactForm (F1-F3,F5-F7: Persian digit normalisation, inline Persian errors, focus first invalid, success state, ?service= and ?brand= pre-select, dev mock). public/api/contact.php + config.example.php + README.md (honeypot, 3s min time, 5/hour/IP file rate limit, Origin check, leads.csv, plain-text mail). /faq/ already done in Stage 03, /privacy/ drafted, 404 links home/services/contact. QA: qa/screenshots/05/ (node scripts/shots-05.mjs against dev server 4321). Verified in dev: pre-select, errors, success.
+  - **PHP untested locally** (php not installed; contact.php never executed, not even a syntax check). Test on the host after configuring config.php, or install PHP and run php -S localhost:8080 -t dist.
+  - Production build only proves the form posts to /api/contact.php; the fetch path is not exercised (dev mocks it).
 
 ## Next step
-**Run Stage 05 (effort: Medium).**
+**Run Stage 06 (effort: Medium).**
 
 ## Open questions (for Sajjad / client)
 1. «تعمیرگاه مجاز» claim — confirm with client before using on site (legal). Until then: «تخصصی».

@@ -39,3 +39,6 @@
 
 ## D33 (Stage 03e): canvas kept 3:2 (1600x1067), ground line 84%, car width 82%
 Why: cards and hero reflection are built for 3:2; 16:9 would crop or letterbox. Car height capped at 74% so tall SUVs (X55) still fit. Small sources get a smaller same-shaped canvas (upscale <= 1.3x) instead of a blurry 1600px file.
+
+## D34 (Stage 05): extra optional field "خدمت مورد نیاز" in the form
+Why: the services page passes ?service=<slug>; spec F1 had no service field to pre-select. Optional select, also saved in leads.csv.

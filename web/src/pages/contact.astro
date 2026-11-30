@@ -1,8 +1,64 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import Wip from '../components/Wip.astro';
+import Section from '../components/Section.astro';
+import GlassCard from '../components/GlassCard.astro';
+import Button from '../components/Button.astro';
+import Todo from '../components/Todo.astro';
+import Icon from '../components/icons/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+import { TODO } from '../data/types';
+import { telHref, phoneDisplay } from '../lib/contact';
+const waHref = site.whatsapp !== TODO ? `https://wa.me/98${site.whatsapp.replace(/\D/g, '').replace(/^0+/, '')}` : null;
+const mapUrl = site.mapUrl !== TODO ? site.mapUrl : null;
+const geo = site.geo !== TODO ? site.geo : null;
+// Route links only (no embedded map, keeps the page fast). Coordinates come from site.geo when known.
+const routes = geo ? [
+  { label: 'نشان', href: `https://neshan.org/maps/places/location/@${geo.lat},${geo.lng}` },
+  { label: 'بلد', href: `https://balad.ir/location?latitude=${geo.lat}&longitude=${geo.lng}&zoom=16` },
+  { label: 'گوگل مپ', href: `https://www.google.com/maps/search/?api=1&query=${geo.lat},${geo.lng}` },
+] : [];
+const hours = site.hours !== TODO ? site.hours : null;
 ---
 <PageLayout title="تماس و درخواست مشاوره" seoTitle="تماس و درخواست مشاوره" description="با البرز خودرو در فردیس تماس بگیرید یا فرم درخواست مشاوره را پر کنید." intro="مشکل خودروی خود را بگویید؛ با شما تماس می‌گیریم.">
-  <div id="form"></div>
-  <Wip note="اطلاعات تماس و فرم در مرحلهٔ ۵ ساخته می‌شود." />
+  <Section>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <GlassCard class="flex flex-col gap-2 p-5">
+        <span class="grid size-11 place-items-center rounded-md bg-red-600/90 text-white"><Icon name="phone" size={22} /></span>
+        <h2 class="text-lg font-bold">تلفن</h2>
+        {telHref(site.phone) ? <a href={telHref(site.phone)!} dir="ltr" class="text-start text-steel-300 hover:text-white">{phoneDisplay(site.phone)}</a> : <Todo>شمارهٔ تلفن</Todo>}
+        {site.mobile !== TODO ? <a href={telHref(site.mobile)!} dir="ltr" class="text-start text-steel-300 hover:text-white">{phoneDisplay(site.mobile)}</a> : <Todo>شمارهٔ موبایل</Todo>}
+      </GlassCard>
+      <GlassCard class="flex flex-col gap-2 p-5">
+        <span class="grid size-11 place-items-center rounded-md bg-red-600/90 text-white"><Icon name="chat" size={22} /></span>
+        <h2 class="text-lg font-bold">واتساپ</h2>
+        {waHref ? <a href={waHref} rel="noopener" class="text-steel-300 hover:text-white">ارسال پیام در واتساپ</a> : <Todo>شمارهٔ واتساپ</Todo>}
+      </GlassCard>
+      <GlassCard class="flex flex-col gap-2 p-5">
+        <span class="grid size-11 place-items-center rounded-md bg-red-600/90 text-white"><Icon name="map-pin" size={22} /></span>
+        <h2 class="text-lg font-bold">نشانی</h2>
+        <p class="text-steel-300">{site.locationLine}</p>
+        {site.address !== TODO ? <p class="text-steel-300">{site.address}</p> : <Todo>نشانی کامل</Todo>}
+      </GlassCard>
+      <GlassCard class="flex flex-col gap-2 p-5">
+        <span class="grid size-11 place-items-center rounded-md bg-red-600/90 text-white"><Icon name="clock" size={22} /></span>
+        <h2 class="text-lg font-bold">ساعت کاری</h2>
+        {hours ? hours.map((h) => <p class="text-steel-300">{h.days}: {h.open} تا {h.close}</p>) : <Todo>ساعت کاری</Todo>}
+      </GlassCard>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <span class="font-bold">مسیریابی:</span>
+      {routes.length
+        ? routes.map((r) => <Button href={r.href} variant="secondary" size="sm" target="_blank" rel="noopener"><Icon name="map-pin" size={18} /> {r.label}</Button>)
+        : <Todo>پیوند نشان، بلد و گوگل مپ پس از ثبت موقعیت تعمیرگاه فعال می‌شود</Todo>}
+      {mapUrl && <Button href={mapUrl} variant="ghost" size="sm" target="_blank" rel="noopener">نمایش روی نقشه</Button>}
+    </div>
+  </Section>
+
+  <Section tone="deep">
+    <div class="mx-auto max-w-3xl">
+      <ContactForm id="form" />
+    </div>
+  </Section>
 </PageLayout>

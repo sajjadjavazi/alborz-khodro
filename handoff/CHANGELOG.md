@@ -75,3 +75,6 @@
 
 ## Stage 04: inner pages
 - Rebuilt services, equipment hub, equipment detail template, brands and about pages; ServiceCard got a cta option; added scripts/shots-04.mjs.
+
+## Stage 05: contact, form, PHP, privacy, 404
+- Added ContactForm.astro, src/scripts/contact-form.ts, public/api/{contact.php,config.example.php,README.md}; rewrote contact and privacy pages; 404 links; scripts/shots-05.mjs.
