@@ -35,8 +35,8 @@ const hero = brands.find((b) => b.slug === 'geely')!.models[0]; // car photo use
         : hero.image
           ? <div class="relative">
               <Image src={hero.image} alt="جیلی مونجارو" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 92vw" class="relative w-full" loading="eager" fetchpriority="high" />
-              <div class="pointer-events-none absolute inset-x-0 overflow-hidden" style="top:88%;height:22%;-webkit-mask-image:linear-gradient(to bottom,rgb(0 0 0 / .32),transparent);mask-image:linear-gradient(to bottom,rgb(0 0 0 / .32),transparent)" aria-hidden="true">
-                <img src={hero.image.src} alt="" class="absolute left-0 w-full" style="top:-54.5%;transform:scaleY(-1)" loading="lazy" decoding="async" />
+              <div class="pointer-events-none absolute inset-x-0 overflow-hidden" style="top:84%;height:22%;-webkit-mask-image:linear-gradient(to bottom,rgb(0 0 0 / .32),transparent);mask-image:linear-gradient(to bottom,rgb(0 0 0 / .32),transparent)" aria-hidden="true">
+                <img src={hero.image.src} alt="" class="absolute left-0 w-full" style="top:-72.7%;transform:scaleY(-1)" loading="lazy" decoding="async" />
               </div>
             </div>
           : <ImageSlot label="عکس خودرو" ratio="3/2" class="rounded-xl" />}

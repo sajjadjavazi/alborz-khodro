@@ -65,3 +65,10 @@
 - Models carousel: embla-carousel-autoplay (3.5s, loop, pause on touch/hover/focus, resume after 5s), centred 76% slides with dimmed/scaled neighbours below lg, bleed to screen edge, dot indicators (active red and wider).
 - Car photos: no professional press images could be downloaded (see HANDOFF); current cutouts kept.
 - Lighthouse mobile (preview, performance only): 95 (LCP 2.8s, CLS 0.016). Screenshots: qa/screenshots/03d/ (script: web/scripts/shots-03d.mjs).
+
+## 2026-11-30 — Car photos provided by Sajjad
+- stage-03e-cars prompt (uniform framing, mirror Fownix FX).
+
+## Stage 03e: car photos from Sajjad
+- Rewrote web/scripts/process-cars.mjs (slug to file map, avif/png/webp/jpg, mirror Fownix, manual plate quads, pixel-level body mask, uniform canvas) and added scripts/cars-sheet.mjs, scripts/shots-03e.mjs.
+- Regenerated all 8 images in web/src/assets/cars/. CarCard floor shadow and Hero reflection aligned to the 84% ground line.

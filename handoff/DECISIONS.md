@@ -36,3 +36,6 @@
 | D33 | 2026-11-30 | Fownix text wordmark logo approved by Sajjad (closes D32) | Client feedback |
 | D34 | 2026-11-30 | Sticky CTA visibility driven by IntersectionObserver on `[data-sticky-target]` (hero CTA row on /, page hero in PageLayout); no scroll listener except as fallback | 03d |
 | D35 | 2026-11-30 | Press car images not obtained in 03d time box (netcarshow lacks these Chinese brands; official galleries gated or not downloadable). Manual download list in HANDOFF | 03d |
+
+## D33 (Stage 03e): canvas kept 3:2 (1600x1067), ground line 84%, car width 82%
+Why: cards and hero reflection are built for 3:2; 16:9 would crop or letterbox. Car height capped at 74% so tall SUVs (X55) still fit. Small sources get a smaller same-shaped canvas (upscale <= 1.3x) instead of a blurry 1600px file.
