@@ -6,9 +6,9 @@ import { brands } from '../../data/brands';
 const items = brands.flatMap((b) => b.models.map((m) => ({ brand: b, model: m })));
 ---
 <Section id="models" eyebrow="مدل‌های تحت پوشش" heading="خودروی شما را می‌شناسیم" intro="نمونه‌ای از مدل‌هایی که در البرز خودرو سرویس می‌شوند. فهرست کامل را از ما بپرسید.">
-  <Carousel label="مدل‌های خودرو" arrows>
+  <Carousel label="مدل‌های خودرو" arrows autoplay center dots viewportClass="-mx-4 sm:-mx-6 lg:-mx-8">
     {items.map(({ brand, model }) => (
-      <div class="embla__slide basis-[82%] ps-4 sm:basis-[48%] lg:basis-[32%]">
+      <div class="embla__slide basis-[76%] ps-4 sm:basis-[48%] lg:basis-[30%]">
         <CarCard brand={brand} model={model} href="/brands/" />
       </div>
     ))}

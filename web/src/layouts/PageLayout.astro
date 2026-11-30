@@ -17,7 +17,7 @@ const trail = [{ label: 'خانه', href: '/' }, ...crumbs, { label: title, href
 const origin = (Astro.site ?? new URL('https://alborz-khodro.example')).origin;
 ---
 <BaseLayout title={seoTitle ?? title} description={description} image={image} jsonLd={[breadcrumbSchema(origin, trail), ...jsonLd]}>
-  <section class="relative pb-4 pt-10 md:pt-16">
+  <section data-sticky-target class="relative pb-4 pt-10 md:pt-16">
     <Container class="">
       <Breadcrumbs items={trail} class="mb-5" />
       <h1 class="max-w-4xl text-[length:var(--text-h1)]">{title}</h1>

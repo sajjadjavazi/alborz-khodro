@@ -1,7 +1,7 @@
 # HANDOFF — current state (update at the end of EVERY session)
 
 ## Status
-- Current stage: **Stage 03c DONE** (next: Stage 04)
+- Current stage: **Stage 03d DONE** (next: Stage 04)
 - Last updated: 2026-11-30 by Claude Code, Stage 03c completed.
 - Repo: https://github.com/sajjadjavazi/alborz-khodro (private; first push done in Stage 01).
 - Local URL: http://localhost:4321 (`cd web && npm run dev`); specimen at /dev/fonts/
@@ -28,10 +28,11 @@
   - **Not done / needs you**: (a) official press car images (D31); (b) official Fownix logo (D32); (c) cutout flaws: chery-tiggo-8-pro (ghost at right rear wheel), dongfeng-aeolus-ax7 (thin leftover at right), haval-h6 and jac-j7 (small antenna/pole) can be improved by AI enhancement.
   - Also fixed a latent bug: package.json lacked embla-carousel-auto-scroll (clean installs failed).
   - Dev tooling added: playwright-core, @imgly/background-removal-node, fit-curve, potrace, svgo (all devDependencies, none shipped). `npm run cars` rebuilds car images.
+- [x] Stage 03d polish: hero CTA centred (checked at 5 widths), sticky bar appears only after hero CTAs leave the viewport, models carousel autoplay + peeking neighbours + dots. Lighthouse mobile perf 95. Screenshots: `qa/screenshots/03d/`. Fownix text logo approved (closed).
+  - **Sajjad: please download** professional press images into `web/../assets-source/cars/<slug>.jpg` (3/4 front, facing left, ≥1600px, clean/studio background, no watermark), then run `npm run cars` in web/. Not downloadable by me: no direct files found. Models: `chery-tiggo-8-pro`, `geely-monjaro`, `haval-h6`, `jac-j7`, `exeed-txl`, `dongfeng-aeolus-ax7`, `baic-x55`, `fownix-fx` (Chery Omoda 5). Places to look (not verified as downloadable): Geely global Monjaro page https://global.geely.com/en/models/monjaro and Geely PR (geely.global.pr@geely.com); https://www.carz.com.my/webview/2025/11/2026-chery-tiggo-8-pro-debuts-in-china-fifth-gen-model-two-exterior-styles and https://www.dubicars.com/new-cars/chery/tiggo-8-pro-max/images (Chery); Iranian importer sites (mvmco.ir unreachable from here). Netcarshow has no pages for these Chinese brands.
 
 ## Next step
-Run Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-04-inner-pages.md exactly.`
-Then Stage 04 (Medium).
+**Run Stage 04 (effort: Medium):** see docs/prompts/ for the stage-04 prompt.
 
 ## Open questions (for Sajjad / client)
 1. «تعمیرگاه مجاز» claim — confirm with client before using on site (legal). Until then: «تخصصی».
@@ -65,6 +66,12 @@ Then Stage 04 (Medium).
 
 ### 2026-11-30 (after Stage 03b) → docs/prompts/stage-03c-fixes.md
 - Design direction approved. New functional bugs: glass flash in navbar on navigation; hover halo spills to other cards; logos overlap in strip (desktop+mobile) and loop not seamless; compact header cuts logo; mobile CTA wraps; no wordmark beside mobile logo; site feels sluggish; logo vector copies JPEG bumps (needs straight lines/smooth curves); Dongfeng too wide, JAC stacked/ugly, Fownix tiny; hero car photo weak; car photos should be official press images. Address = «البرز، فردیس». Claude Code must save QA screenshots to qa/screenshots/ for the advisor.
+
+### 2026-11-30 (after Stage 03c) → docs/prompts/stage-03d-fixes.md
+- Overall approved, much better. Fownix text logo approved.
+- Hero CTA row not centred on mobile, buttons too wide. Sticky CTA bar should appear smoothly only when hero CTAs are off-screen.
+- Models carousel: needs autoplay + visible peeking neighbours.
+- Car cutouts look amateur: need professional press images (Iranian importer/media sites as sources; manual download fallback by Sajjad).
 
 ## Known issues
 - Not checked in a real 1280px desktop browser (pane was ~550px wide) — check header nav at ≥1024px on localhost.

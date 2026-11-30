@@ -1,15 +1,44 @@
 ---
 // G2: mobile bottom glass bar (below 768px). Hidden on /contact/.
+// Appears only after the page's [data-sticky-target] (hero CTA row on /, page hero elsewhere) leaves the viewport.
 import Icon from './icons/Icon.astro';
 import { telHref } from '../lib/contact';
 const hide = Astro.url.pathname.startsWith('/contact');
 const tel = telHref();
 ---
 {!hide && (
-  <div class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 md:hidden">
+  <div id="sticky-cta" data-visible="false" aria-hidden="true" class="sticky-cta fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 md:hidden">
     <div class="glass-blur grid grid-cols-[1fr_1.5fr] gap-2 rounded-xl p-2">
-      <a href={tel ?? '/contact/'} class="press flex min-h-12 items-center justify-center gap-2 rounded-md bg-white/10 font-bold"><Icon name="phone" size={20} /> تماس</a>
-      <a href="/contact/#form" class="press flex min-h-12 items-center justify-center gap-2 rounded-md bg-red-600 font-bold shadow-[var(--shadow-glow-red)]"><Icon name="chat" size={20} /> درخواست مشاوره</a>
+      <a href={tel ?? '/contact/'} tabindex="-1" class="press flex min-h-12 items-center justify-center gap-2 rounded-md bg-white/10 font-bold"><Icon name="phone" size={20} /> تماس</a>
+      <a href="/contact/#form" tabindex="-1" class="press flex min-h-12 items-center justify-center gap-2 rounded-md bg-red-600 font-bold shadow-[var(--shadow-glow-red)]"><Icon name="chat" size={20} /> درخواست مشاوره</a>
     </div>
   </div>
 )}
+<style is:global>
+  .sticky-cta { opacity: 0; transform: translateY(140%); visibility: hidden; pointer-events: none;
+    transition: opacity 250ms cubic-bezier(.22,1,.36,1), transform 250ms cubic-bezier(.22,1,.36,1), visibility 0s linear 250ms; }
+  .sticky-cta[data-visible="true"] { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  @media (prefers-reduced-motion: reduce) { .sticky-cta, .sticky-cta[data-visible="true"] { transition: none; transform: none; } }
+  @media (max-width: 767.98px) { body.sticky-on { padding-bottom: 5.5rem; } }
+</style>
+<script>
+  const bar = document.getElementById('sticky-cta');
+  if (bar) {
+    const target = document.querySelector('[data-sticky-target]');
+    const set = (on: boolean) => {
+      bar.dataset.visible = String(on);
+      bar.setAttribute('aria-hidden', String(!on));
+      bar.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', on ? '0' : '-1'));
+      document.body.classList.toggle('sticky-on', on);
+    };
+    if (target && 'IntersectionObserver' in window) {
+      // show once the target is fully above the viewport (scrolled past), hide when it is back in view or below
+      const io = new IntersectionObserver(([e]) => set(!e.isIntersecting && e.boundingClientRect.bottom < 0), { rootMargin: '0px 0px 0px 0px' });
+      io.observe(target);
+    } else {
+      const on = () => set(window.scrollY > 400);
+      addEventListener('scroll', on, { passive: true });
+      on();
+    }
+  }
+</script>

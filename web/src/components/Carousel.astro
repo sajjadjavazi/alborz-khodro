@@ -2,13 +2,15 @@
 import Icon from './icons/Icon.astro';
 // Embla carousel (RTL, loop, drag/swipe, no scrollbar). Slides: wrap each child in <div class="embla__slide ...">.
 // autoScroll: continuous marquee-style scrolling (logos); pauses on hover, resumes after drag; off for reduced motion.
-interface Props { label: string; autoScroll?: boolean; speed?: number; arrows?: boolean; class?: string; viewportClass?: string }
-const { label, autoScroll = false, speed = 0.7, arrows = false, class: className = '', viewportClass = '' } = Astro.props;
+// autoplay: slide-by-slide (3.5s), pauses on touch/hover/focus, resumes after 5s idle. center: centred active slide, neighbours dimmed below lg. dots: pill indicators.
+interface Props { label: string; autoScroll?: boolean; autoplay?: boolean; center?: boolean; dots?: boolean; speed?: number; arrows?: boolean; class?: string; viewportClass?: string }
+const { label, autoScroll = false, autoplay = false, center = false, dots = false, speed = 0.7, arrows = false, class: className = '', viewportClass = '' } = Astro.props;
 ---
-<div class={className} data-carousel data-autoscroll={autoScroll ? '1' : undefined} data-speed={speed}>
+<div class={className} data-carousel data-autoscroll={autoScroll ? '1' : undefined} data-autoplay={autoplay ? '1' : undefined} data-center={center ? '1' : undefined} data-speed={speed}>
   <div class:list={['embla__viewport', viewportClass]} tabindex="0" role="region" aria-roledescription="carousel" aria-label={label}>
     <div class="embla__container"><slot /></div>
   </div>
+  {dots && <div data-dots class="mt-5 flex justify-center gap-2" role="group" aria-label="انتخاب اسلاید"></div>}
   {arrows && (
     <div class="mt-5 hidden justify-end gap-2 md:flex">
       <button type="button" data-prev class="glass glass-strong press grid size-12 place-items-center rounded-full" aria-label="قبلی"><Icon name="arrow-left" size={20} flip /></button>
@@ -20,16 +22,53 @@ const { label, autoScroll = false, speed = 0.7, arrows = false, class: className
 <script>
   import EmblaCarousel from 'embla-carousel';
   import AutoScroll from 'embla-carousel-auto-scroll';
+  import Autoplay from 'embla-carousel-autoplay';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
     const viewport = root.querySelector<HTMLElement>('.embla__viewport');
     if (!viewport) return;
     const auto = root.hasAttribute('data-autoscroll');
-    const plugins = auto
+    const play = root.hasAttribute('data-autoplay');
+    const center = root.hasAttribute('data-center');
+    const plugins: any[] = auto
       ? [AutoScroll({ speed: Number(root.dataset.speed) || 0.7, startDelay: 0, stopOnInteraction: false, stopOnMouseEnter: true, stopOnFocusIn: true, playOnInit: !reduce })]
-      : [];
-    const embla = EmblaCarousel(viewport, { loop: true, direction: 'rtl', align: 'start', dragFree: auto, containScroll: false }, plugins);
+      : play
+        ? [Autoplay({ delay: 3500, stopOnInteraction: true, stopOnMouseEnter: true, stopOnFocusIn: true, playOnInit: !reduce })]
+        : [];
+    const embla = EmblaCarousel(viewport, { loop: true, direction: 'rtl', align: center ? 'center' : 'start', dragFree: auto, containScroll: false }, plugins);
+    const slides = embla.slideNodes();
+    if (center) {
+      const mark = () => slides.forEach((s, i) => s.classList.toggle('is-active', i === embla.selectedScrollSnap()));
+      embla.on('select', mark).on('reInit', mark); mark();
+    }
+    const dotsBox = root.querySelector<HTMLElement>('[data-dots]');
+    if (dotsBox) {
+      const build = () => {
+        dotsBox.innerHTML = '';
+        embla.scrollSnapList().forEach((_, i) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'embla__dot'; b.setAttribute('aria-label', `اسلاید ${i + 1}`);
+          b.addEventListener('click', () => embla.scrollTo(i));
+          dotsBox.appendChild(b);
+        });
+        upd();
+      };
+      const upd = () => dotsBox.childNodes.forEach((d, i) => (d as HTMLElement).classList.toggle('is-on', i === embla.selectedScrollSnap()));
+      embla.on('select', upd).on('reInit', build); build();
+    }
+    if (play && !reduce) {
+      // resume 5s after the user lets go (Embla's stopOnInteraction stops it for good, so restart manually)
+      let t: number;
+      const ap = () => embla.plugins().autoplay;
+      const later = () => { clearTimeout(t); t = window.setTimeout(() => ap()?.play(), 5000); };
+      embla.on('pointerUp', later);
+      root.addEventListener('mouseleave', later);
+      root.addEventListener('focusout', later);
+      root.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-prev],[data-next],.embla__dot')) later(); });
+      const vis = new IntersectionObserver(([en]) => { if (en.isIntersecting) ap()?.play(); else ap()?.stop(); });
+      vis.observe(root);
+    }
     root.querySelector('[data-prev]')?.addEventListener('click', () => embla.scrollPrev());
     root.querySelector('[data-next]')?.addEventListener('click', () => embla.scrollNext());
     viewport.addEventListener('keydown', (e) => {

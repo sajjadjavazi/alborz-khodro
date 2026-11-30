@@ -15,7 +15,7 @@ const hero = brands.find((b) => b.slug === 'geely')!.models[0]; // car photo use
 ---
 <section class="relative isolate overflow-hidden">
   <div class="pointer-events-none absolute inset-0 -z-10" style="background:radial-gradient(45% 40% at 25% 62%, rgb(227 18 30 / .22), transparent 70%)"></div>
-  <Container class="grid min-h-[calc(100svh-4rem)] content-center items-center gap-6 pb-28 pt-4 md:pb-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+  <Container class="grid min-h-[calc(100svh-4rem)] content-center items-center gap-6 pb-12 pt-4 md:pb-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-10">
     <div class="flex flex-col items-start">
       <Badge class="mb-5"><span class="size-2 rounded-full bg-red-500 shadow-[0_0_10px_rgb(240_50_60)]"></span> {site.locationLine}</Badge>
       <h1 class="text-[length:var(--text-display)]">
@@ -23,9 +23,9 @@ const hero = brands.find((b) => b.slug === 'geely')!.models[0]; // car photo use
         <span class="bg-gradient-to-l from-red-600 via-red-500 to-red-400 bg-clip-text text-transparent">خودروهای چینی</span>
       </h1>
       <p class="mt-5 max-w-md text-lg text-steel-300">مجهز به پیشرفته‌ترین تجهیزات عیب‌یابی و سرویس</p>
-      <div class="mt-8 grid w-full grid-cols-[1.7fr_1fr] gap-3 sm:flex sm:w-auto">
-        <Button href="/contact/#form" size="lg" class="px-4 text-[15px] min-[381px]:text-base sm:px-8">درخواست مشاوره <Icon name="arrow-left" size={20} /></Button>
-        <Button href={tel ?? '/contact/'} variant="secondary" size="lg" class="px-4 text-[15px] min-[381px]:text-base sm:px-8"><Icon name="phone" size={20} /> تماس</Button>
+      <div data-sticky-target class="mt-8 flex w-full flex-nowrap items-center justify-center gap-3 sm:w-auto sm:justify-start">
+        <Button href="/contact/#form" class="!min-h-[52px] max-w-[60%] min-w-[140px] !px-4 text-[15px]">درخواست مشاوره <Icon name="arrow-left" size={18} /></Button>
+        <Button href={tel ?? '/contact/'} variant="secondary" class="!min-h-[52px] min-w-[140px] !px-4 text-[15px]"><Icon name="phone" size={18} /> تماس</Button>
       </div>
     </div>
     <div class="relative mx-auto w-full max-w-xl lg:max-w-none">

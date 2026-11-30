@@ -55,3 +55,13 @@
 - Address format «البرز، فردیس». Hero CTA one line on 375.
 - Fixed: package.json was missing embla-carousel-auto-scroll in 03b (build failed on a clean install).
 - Lighthouse mobile (preview): Perf 96, A11y 100, BP 100, SEO 100 (LCP 2.2s, CLS 0.019, TBT 100ms).
+
+## 2026-11-30 — Review after Stage 03c
+- stage-03d-fixes prompt (hero CTA centring, smart sticky bar, carousel autoplay/peek, pro car photos).
+
+## 2026-11-30 — Stage 03d (small polish)
+- Hero CTA row centred (flex, gap 12, 52px high, min-w 140, primary max 60%); verified equal side margins at 360/375/393/412/430.
+- Sticky CTA bar: hidden until the hero CTA row (home) or page hero (other pages) scrolls out; slides up + fades (250ms), hides again on return; hidden on /contact/; body bottom padding only while visible; reduced motion = plain show/hide.
+- Models carousel: embla-carousel-autoplay (3.5s, loop, pause on touch/hover/focus, resume after 5s), centred 76% slides with dimmed/scaled neighbours below lg, bleed to screen edge, dot indicators (active red and wider).
+- Car photos: no professional press images could be downloaded (see HANDOFF); current cutouts kept.
+- Lighthouse mobile (preview, performance only): 95 (LCP 2.8s, CLS 0.016). Screenshots: qa/screenshots/03d/ (script: web/scripts/shots-03d.mjs).

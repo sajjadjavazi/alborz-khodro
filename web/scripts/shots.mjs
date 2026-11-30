@@ -5,7 +5,7 @@ import { mkdirSync } from 'node:fs';
 
 const block = process.argv[2] ?? 'misc';
 const base = process.argv[3] ?? 'http://localhost:4322';
-const stage = process.env.STAGE ?? '03c';
+const stage = process.env.STAGE ?? '03d';
 const out = `../qa/screenshots/${stage}/${block}`;
 mkdirSync(out, { recursive: true });
 
