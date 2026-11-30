@@ -29,7 +29,7 @@
 | `--shadow-glow-red` | `0 10px 40px -10px rgb(227 18 30 / 0.55)` | primary CTA, featured card |
 
 **Shape rule:** all corners soft and rounded on every side. No clip-path cuts, no sharp/angled corners anywhere.
-**Glass rule:** cards, header, menu, badges, carousel tiles, form fields = glass. Always a fallback (`@supports not (backdrop-filter: blur(1px))` → solid `navy-800/90%`). Max ~6 blurred elements per mobile viewport (perf).
+**Glass rule (revised in Stage 03c):** `backdrop-filter` is allowed ONLY on fixed overlays: header, mobile menu sheet, sticky CTA bar and the menu backdrop (`.glass-blur`, with a solid fallback via `@supports not`). Cards, tiles, pills, chips, form fields are faux glass (`.glass`: vertical white gradient .08 to .03, 1px `--glass-border`, top highlight, no blur) and never nest glass inside glass. Hover animates only `transform`, `opacity` and `border-color` (150 to 200ms); glows live inside the card (`isolation:isolate; overflow:hidden`, an `::after` radial gradient faded by opacity) so nothing bleeds onto neighbours. No `filter` blurs on large decorative elements (use radial gradients). No scroll-reveal or entrance animation: content is visible immediately.
 
 ## Background
 Layered, soft and alive (CSS only): navy-950 base + 2–3 large blurred radial "light blobs" (navy-700 and low-opacity red) placed per section + very subtle grain (tiny inline SVG noise). No diagonal stripes.

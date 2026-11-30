@@ -8,7 +8,7 @@ interface Props {
   [attr: string]: unknown;
 }
 const { variant = 'primary', size = 'md', href, class: className = '', type = 'button', ...rest } = Astro.props;
-const base = 'press inline-flex items-center justify-center gap-2 rounded-md font-bold transition-[transform,background-color,border-color] duration-200 select-none';
+const base = 'press inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-md font-bold transition-[transform,background-color,border-color] duration-200 select-none';
 const sizes = { sm: 'min-h-11 px-4 text-sm', md: 'min-h-12 px-6', lg: 'min-h-14 px-8 text-lg' };
 const variants = {
   primary: 'bg-red-600 text-white shadow-[var(--shadow-glow-red)] hover:bg-red-500 hover:-translate-y-0.5',

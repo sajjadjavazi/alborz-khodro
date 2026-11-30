@@ -1,8 +1,12 @@
 // Stage 03b: uniform car photos. flip to face left, crop to 3:2 with the car at ~90% width, cover plates with
 // an Alborz Khodro dealer plate (perspective approximated by an affine map), light navy grade.
-// Usage: node scripts/process-cars.mjs [slug...]   (env DEBUG=1 writes plate masks)
+// Stages (run in this order; `npm run cars` does all three; imgly and sharp must not share a process):
+//   node scripts/process-cars.mjs prep [slug...]     flip + plate cover   -> ../assets-source/cars/work/<slug>.png
+//   node scripts/cutout-batch.mjs [slug...]          background removal   -> ../assets-source/cars/work/<slug>.cut.png
+//   node scripts/process-cars.mjs compose [slug...]  canvas/scale/baseline -> src/assets/cars/<slug>.webp (transparent)
 import sharp from 'sharp';
 import { readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 
 const OUT_W = 1600, OUT_H = 1067, WORK_W = 2400;
 const mark = readFileSync('src/assets/brand/logo-mark.svg', 'utf8');
@@ -15,7 +19,7 @@ const cars = {
   'chery-tiggo-8-pro': { box: [.05, .2, .96, .95], flip: true },
   'dongfeng-aeolus-ax7': { box: [.07, .2, .97, .92], flip: true, noDetect: true, plates: [[[.772, .628], [.904, .62], [.772, .728], [.904, .722]]] },
   'exeed-txl': { box: [.1, .22, .96, .93] },
-  'fownix-fx': { box: [.06, .36, .94, .92], expand: [1.5, 1.45] },
+  'fownix-fx': { box: [.03, .34, .96, .93], flip: true, erase: [[0.4, 0, 0.8, 0.335]], finalPlate: [[184, 690], [316, 700], [186, 748], [316, 760]] },
   'geely-monjaro': { box: [.08, .35, .97, .93], plates: [[[.146, .627], [.252, .62], [.146, .667], [.252, .662]]] },
   'haval-h6': { box: [.02, .31, .96, .97], plates: [[[.0396, .6028], [.0925, .6167], [.0404, .6517], [.0917, .672]]] },
   'jac-j7': { box: [.0, .31, 1.0, .82], plates: [[[.0196, .631], [.0658, .649], [.0258, .682], [.075, .712]]] },
@@ -58,7 +62,15 @@ function plateSvg(quad, EX) {
     <text x="270" y="${PH / 2 + 47}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="25" letter-spacing="9" fill="#E3121E">AUTO</text></g>`;
 }
 
-const only = process.argv.slice(2);
+const [stage = 'prep', ...only] = process.argv.slice(2);
+mkdirSync('../assets-source/cars/work', { recursive: true });
+if (stage === 'compose') {
+  for (const f of readdirSync('../assets-source/cars/work').filter((f) => f.endsWith('.cut.png'))) {
+    const slug = f.replace('.cut.png', ''); if (only.length && !only.includes(slug)) continue;
+    await compose(slug, readFileSync('../assets-source/cars/work/' + f));
+  }
+  process.exit(0);
+}
 for (const f of readdirSync('../assets-source/cars').filter((f) => f.endsWith('.jpg'))) {
   const slug = f.replace('.jpg', ''); const cfg = cars[slug]; if (!cfg || (only.length && !only.includes(slug))) continue;
   let img = sharp('../assets-source/cars/' + f).rotate().resize({ width: WORK_W });
@@ -75,16 +87,33 @@ for (const f of readdirSync('../assets-source/cars').filter((f) => f.endsWith('.
   for (const q of cfg.plates ?? []) { const m = cfg.flip ? [q[1], q[0], q[3], q[2]].map(([x, y]) => [1 - x, y]) : q; quads.push(m.map(([x, y]) => [x * W, y * H])); }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${quads.map((q) => plateSvg(q, EX)).join('')}</svg>`;
   let work = await sharp(buf.data).composite([{ input: Buffer.from(svg) }]).png().toBuffer();
-  // crop box (after flip, mirror bbox x)
-  const [x0, y0, x1, y1] = [bx0, by0, bx1, by1];
-  const carW = (x1 - x0) * W, cx = ((x0 + x1) / 2) * W, cy = ((y0 + y1) / 2) * H;
-  let cw = Math.min(W, carW / 0.9), ch = cw * OUT_H / OUT_W;
-  if (ch > H) { ch = H; cw = ch * OUT_W / OUT_H; }
-  cw = Math.floor(cw); ch = Math.floor(ch);
-  const left = Math.floor(Math.min(Math.max(cx - cw / 2, 0), W - cw)), top = Math.floor(Math.min(Math.max(cy - ch * 0.52, 0), H - ch));
-  const out = await sharp(work).extract({ left, top, width: cw, height: ch }).resize(OUT_W, OUT_H, { fit: 'fill' })
-    .modulate({ saturation: 0.92, brightness: 0.97 })
-    .composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${OUT_W}" height="${OUT_H}"><rect width="100%" height="100%" fill="#0A0B2E" fill-opacity=".10"/></svg>`) }])
-    .webp({ quality: 84 }).toFile(`src/assets/cars/${slug}.webp`);
-  console.log(slug, 'plates:', quads.length, `${out.width}x${out.height}`, Math.round(out.size / 1024) + 'KB');
+  writeFileSync(`../assets-source/cars/work/${slug}.png`, work);
+  console.log(slug, 'prep: plates', quads.length);
+}
+
+async function compose(slug, cutPng) {
+  const cut = await sharp(cutPng).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data: cd, info: ci } = cut;
+  // optional per-car rectangles (fractions of the working image) to erase leftovers such as a neighbouring van
+  for (const [rx0, ry0, rx1, ry1] of cars[slug].erase ?? []) {
+    for (let y = Math.floor(ry0 * ci.height); y < Math.min(ci.height, Math.ceil(ry1 * ci.height)); y++) for (let x = Math.floor(rx0 * ci.width); x < Math.min(ci.width, Math.ceil(rx1 * ci.width)); x++) cd[(y * ci.width + x) * 4 + 3] = 0;
+  }
+  // drop stray blobs (poles, neighbouring cars): keep only alpha components >= 8% of the largest (4px grid)
+  { const S = 4, gw = Math.ceil(ci.width / S), gh = Math.ceil(ci.height / S), on = new Uint8Array(gw * gh), lab = new Int32Array(gw * gh);
+    for (let y = 0; y < ci.height; y++) for (let x = 0; x < ci.width; x++) if (cd[(y * ci.width + x) * 4 + 3] > 40) on[((y / S) | 0) * gw + ((x / S) | 0)] = 1;
+    const sizes = [0]; let n = 0;
+    for (let i = 0; i < gw * gh; i++) { if (!on[i] || lab[i]) continue; n++; let c = 0; const st = [i]; lab[i] = n; while (st.length) { const p = st.pop(); c++; const px = p % gw, py = (p / gw) | 0; for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2]]) { const nx = px + dx, ny = py + dy; if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue; const q = ny * gw + nx; if (on[q] && !lab[q]) { lab[q] = n; st.push(q); } } } sizes.push(c); }
+    const big = Math.max(...sizes), keep = sizes.map((c) => c >= big * 0.08);
+    for (let y = 0; y < ci.height; y++) for (let x = 0; x < ci.width; x++) { const l = lab[((y / S) | 0) * gw + ((x / S) | 0)]; if (!l || !keep[l]) cd[(y * ci.width + x) * 4 + 3] = 0; } }
+  let ax0 = ci.width, ay0 = ci.height, ax1 = 0, ay1 = 0;
+  for (let y = 0; y < ci.height; y++) for (let x = 0; x < ci.width; x++) if (cd[(y * ci.width + x) * 4 + 3] > 40) { if (x < ax0) ax0 = x; if (x > ax1) ax1 = x; if (y < ay0) ay0 = y; if (y > ay1) ay1 = y; }
+  const bw = ax1 - ax0 + 1, bh = ay1 - ay0 + 1;
+  const car = await sharp(cd, { raw: { width: ci.width, height: ci.height, channels: 4 } }).extract({ left: ax0, top: ay0, width: bw, height: bh }).png().toBuffer();
+  const k = Math.min((OUT_W * 0.88) / bw, (OUT_H * 0.7) / bh);
+  const tw = Math.round(bw * k), th = Math.round(bh * k);
+  const carS = await sharp(car).resize(tw, th).modulate({ saturation: 0.96 }).png().toBuffer();
+  const out = await sharp({ create: { width: OUT_W, height: OUT_H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: carS, left: Math.round((OUT_W - tw) / 2), top: Math.round(OUT_H * 0.88 - th) }, ...(cars[slug].finalPlate ? [{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${OUT_W}" height="${OUT_H}">${plateSvg(cars[slug].finalPlate, [1.12, 1.15])}</svg>`) }] : [])])
+    .webp({ quality: 86, alphaQuality: 90 }).toFile(`src/assets/cars/${slug}.webp`);
+  console.log(slug, 'compose', `${out.width}x${out.height}`, Math.round(out.size / 1024) + 'KB');
 }

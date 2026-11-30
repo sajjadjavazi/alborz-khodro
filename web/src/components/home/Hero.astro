@@ -24,16 +24,21 @@ const hero = brands.find((b) => b.slug === 'geely')!.models[0]; // car photo use
       </h1>
       <p class="mt-5 max-w-md text-lg text-steel-300">مجهز به پیشرفته‌ترین تجهیزات عیب‌یابی و سرویس</p>
       <div class="mt-8 grid w-full grid-cols-[1.7fr_1fr] gap-3 sm:flex sm:w-auto">
-        <Button href="/contact/#form" size="lg">درخواست مشاوره <Icon name="arrow-left" size={20} /></Button>
-        <Button href={tel ?? '/contact/'} variant="secondary" size="lg"><Icon name="phone" size={20} /> تماس</Button>
+        <Button href="/contact/#form" size="lg" class="px-4 text-[15px] min-[381px]:text-base sm:px-8">درخواست مشاوره <Icon name="arrow-left" size={20} /></Button>
+        <Button href={tel ?? '/contact/'} variant="secondary" size="lg" class="px-4 text-[15px] min-[381px]:text-base sm:px-8"><Icon name="phone" size={20} /> تماس</Button>
       </div>
     </div>
     <div class="relative mx-auto w-full max-w-xl lg:max-w-none">
-      <div class="pointer-events-none absolute inset-x-6 bottom-1 h-8" style="background:radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .55), transparent 75%)"></div>
+      <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(55% 50% at 50% 55%, rgb(44 42 120 / .75), transparent 70%), radial-gradient(35% 30% at 62% 70%, rgb(227 18 30 / .28), transparent 70%)"></div>
       {scene
-        ? <Image src={scene} alt="مکانیک البرز خودرو کنار خودرو در سالن تعمیرگاه" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 92vw" class="rounded-xl" loading="eager" fetchpriority="high" />
+        ? <Image src={scene} alt="مکانیک البرز خودرو کنار خودرو در سالن تعمیرگاه" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 92vw" class="relative rounded-xl" loading="eager" fetchpriority="high" />
         : hero.image
-          ? <Image src={hero.image} alt="جیلی مونجارو" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 92vw" class="hero-car w-full" style="-webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 52%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 72% 68% at 50% 52%, #000 55%, transparent 100%);" loading="eager" fetchpriority="high" />
+          ? <div class="relative">
+              <Image src={hero.image} alt="جیلی مونجارو" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 92vw" class="relative w-full" loading="eager" fetchpriority="high" />
+              <div class="pointer-events-none absolute inset-x-0 overflow-hidden" style="top:88%;height:22%;-webkit-mask-image:linear-gradient(to bottom,rgb(0 0 0 / .32),transparent);mask-image:linear-gradient(to bottom,rgb(0 0 0 / .32),transparent)" aria-hidden="true">
+                <img src={hero.image.src} alt="" class="absolute left-0 w-full" style="top:-54.5%;transform:scaleY(-1)" loading="lazy" decoding="async" />
+              </div>
+            </div>
           : <ImageSlot label="عکس خودرو" ratio="3/2" class="rounded-xl" />}
       <ul class="mt-5 justify-center lg:justify-start flex flex-wrap gap-2">
         <li><Badge><Icon name="gauge" size={16} class="text-red-400" /> تجهیزات مدرن</Badge></li>

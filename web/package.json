@@ -12,7 +12,8 @@
     "astro": "astro",
     "todo": "node scripts/list-todos.mjs",
     "lint:copy": "node scripts/lint-copy.mjs",
-    "prebuild": "npm run lint:copy"
+    "prebuild": "npm run lint:copy",
+    "cars": "node scripts/process-cars.mjs prep && node scripts/cutout-batch.mjs && node scripts/process-cars.mjs compose"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -23,6 +24,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@imgly/background-removal-node": "^1.4.5",
     "fit-curve": "^0.2.0",
     "playwright-core": "^1.65.1",
     "potrace": "^2.1.8",

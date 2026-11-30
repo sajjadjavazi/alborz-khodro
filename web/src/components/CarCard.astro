@@ -11,12 +11,12 @@ const { brand, model = brand.models[0], href, class: className = '' } = Astro.pr
 const Tag = href ? 'a' : 'article';
 ---
 <Tag href={href} class:list={['glass glass-hover press group block overflow-hidden rounded-xl', className]}>
-  <div class="relative aspect-[3/2] overflow-hidden bg-navy-950">
+  <div class="relative aspect-[3/2] overflow-hidden" style="background:radial-gradient(70% 55% at 50% 45%, rgb(44 42 120 / .65), transparent 75%), linear-gradient(180deg, #14153f, #0a0b2e)">
+    <div class="pointer-events-none absolute inset-x-[10%] bottom-[7%] h-[9%]" style="background:radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .6), transparent 75%)"></div>
     {model?.image
-      ? <Image src={model.image} alt={`${brand.nameFa} ${model.nameFa}`} widths={[480, 800]} sizes="(min-width:1024px) 25vw, (min-width:640px) 45vw, 82vw" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" draggable="false" />
+      ? <Image src={model.image} alt={`${brand.nameFa} ${model.nameFa}`} widths={[480, 800]} sizes="(min-width:1024px) 25vw, (min-width:640px) 45vw, 82vw" class="relative h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" draggable="false" />
       : <ImageSlot label={`عکس ${brand.nameFa} ${model?.nameFa ?? ''}`} ratio="3/2" class="h-full w-full" />}
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
-    <span class="pointer-events-none absolute left-3 top-3 h-7 text-white opacity-80" aria-hidden="true"><Logo variant="mark" mono class="h-full" /></span>
+        <span class="pointer-events-none absolute left-3 top-3 h-7 text-white opacity-80" aria-hidden="true"><Logo variant="mark" mono class="h-full" /></span>
   </div>
   <div class="grid gap-3 p-4 md:p-5">
     <BrandLogo brand={brand} size="card" class="justify-self-start" />
