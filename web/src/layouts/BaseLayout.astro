@@ -21,6 +21,7 @@ const global = Astro.url.pathname === '/' ? [autoRepairSchema(origin), websiteSc
     <div class="bg-scene" aria-hidden="true"></div>
     <div class="bg-grain" aria-hidden="true"></div>
     <a href="#main" class="sr-only-focusable fixed start-2 top-2 z-[100] rounded-full bg-red-600 px-4 py-2 font-bold text-white">پرش به محتوای اصلی</a>
+    <div id="hdr-sentinel" class="pointer-events-none absolute left-0 top-0 h-6 w-px" aria-hidden="true"></div>
     <Header />
     <OpeningBanner />
     <main id="main"><slot /></main>

@@ -7,7 +7,7 @@ const tel = telHref();
 ---
 {!hide && (
   <div class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 md:hidden">
-    <div class="glass glass-strong grid grid-cols-[1fr_1.5fr] gap-2 rounded-xl p-2">
+    <div class="glass-blur grid grid-cols-[1fr_1.5fr] gap-2 rounded-xl p-2">
       <a href={tel ?? '/contact/'} class="press flex min-h-12 items-center justify-center gap-2 rounded-md bg-white/10 font-bold"><Icon name="phone" size={20} /> تماس</a>
       <a href="/contact/#form" class="press flex min-h-12 items-center justify-center gap-2 rounded-md bg-red-600 font-bold shadow-[var(--shadow-glow-red)]"><Icon name="chat" size={20} /> درخواست مشاوره</a>
     </div>

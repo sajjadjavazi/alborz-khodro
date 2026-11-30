@@ -8,9 +8,9 @@ const [lead, ...rest] = equipment;
 ---
 <Section tone="deep" id="equipment" eyebrow="تفاوت البرز خودرو" heading="تجهیزاتی که در هر تعمیرگاهی پیدا نمی‌شود" intro="دستگاه‌های پیشرفته و مدرن برای عیب‌یابی دقیق و تعمیری که فقط به همان چیزی می‌پردازد که لازم است.">
   <div class="grid gap-4 md:gap-6">
-    <EquipmentCard item={lead} large class="reveal" />
+    <EquipmentCard item={lead} large class="" />
     <p class="py-2 text-center text-lg font-bold md:text-xl">«با دستگاه شبیه‌ساز جاده، دیگه هزینه اضافی نمی‌کنی»</p>
-    <div class="grid gap-4 md:grid-cols-3 md:gap-6">{rest.map((e) => <EquipmentCard item={e} class="reveal" />)}</div>
+    <div class="grid gap-4 md:grid-cols-3 md:gap-6">{rest.map((e) => <EquipmentCard item={e} class="" />)}</div>
   </div>
   <div class="mt-8"><Button href="/equipment/" variant="ghost">همهٔ تجهیزات <Icon name="arrow-left" size={18} /></Button></div>
 </Section>

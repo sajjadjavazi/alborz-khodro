@@ -25,8 +25,8 @@
   - Hero uses the Monjaro photo (radial mask) until scene G1 exists.
 
 ## Next step
-Run Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-04-inner-pages.md exactly.`
-Then Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-04-inner-pages.md exactly.`
+**Run Stage 03c (effort: High):** `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-03c-fixes.md exactly.`
+Then Stage 04 (Medium).
 
 ## Open questions (for Sajjad / client)
 1. «تعمیرگاه مجاز» claim — confirm with client before using on site (legal). Until then: «تخصصی».
@@ -57,6 +57,9 @@ Then Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then exe
 - Location: Fardis, Alborz; "first" claims scoped to Alborz province.
 - Client questionnaire rewritten: docs/05-client-data-needed.md.
 - Page-specific tweaks: collect after Stage 06 in one batch.
+
+### 2026-11-30 (after Stage 03b) → docs/prompts/stage-03c-fixes.md
+- Design direction approved. New functional bugs: glass flash in navbar on navigation; hover halo spills to other cards; logos overlap in strip (desktop+mobile) and loop not seamless; compact header cuts logo; mobile CTA wraps; no wordmark beside mobile logo; site feels sluggish; logo vector copies JPEG bumps (needs straight lines/smooth curves); Dongfeng too wide, JAC stacked/ugly, Fownix tiny; hero car photo weak; car photos should be official press images. Address = «البرز، فردیس». Claude Code must save QA screenshots to qa/screenshots/ for the advisor.
 
 ## Known issues
 - Not checked in a real 1280px desktop browser (pane was ~550px wide) — check header nav at ≥1024px on localhost.

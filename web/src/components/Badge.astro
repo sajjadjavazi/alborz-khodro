@@ -1,6 +1,6 @@
 ---
 interface Props { tone?: 'glass' | 'red'; class?: string }
 const { tone = 'glass', class: className = '' } = Astro.props;
-const tones = { glass: 'glass glass-lite text-white', red: 'bg-red-600 text-white shadow-[var(--shadow-glow-red)]' };
+const tones = { glass: 'glass text-white', red: 'bg-red-600 text-white shadow-[var(--shadow-glow-red)]' };
 ---
 <span class:list={['inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-bold', tones[tone], className]}><slot /></span>

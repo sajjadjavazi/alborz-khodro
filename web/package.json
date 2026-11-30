@@ -19,9 +19,11 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "embla-carousel": "^8.6.0",
+    "embla-carousel-auto-scroll": "^8.6.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "playwright-core": "^1.65.1",
     "potrace": "^2.1.8",
     "sharp": "^0.35.6",
     "svgo": "^4.1.0"

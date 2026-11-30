@@ -9,13 +9,20 @@ const path = Astro.url.pathname;
 const tel = telHref(); const shown = phoneDisplay();
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
-<header id="site-header" class="glass glass-strong glass-lite sticky top-0 z-50 border-x-0 border-t-0">
-  <Container class="hdr-row flex h-16 items-center justify-between gap-4 lg:h-20">
-    <a href="/" class="grid min-h-11 shrink-0 place-items-center" aria-label="البرز خودرو، صفحه اصلی"><span class="block h-9 lg:hidden"><Logo variant="mark" class="h-9" /></span><span class="hidden lg:block"><Logo variant="full" size="sm" /></span></a>
+<div class="h-16 lg:h-[4.5rem]" aria-hidden="true"></div>
+<header id="site-header" class="glass-blur fixed inset-x-0 top-0 z-50 border-x-0 border-t-0">
+  <Container class="hdr-row flex items-center justify-between gap-4">
+    <a href="/" class="flex shrink-0 items-center gap-3" aria-label="البرز خودرو، صفحه اصلی">
+      <span class="hdr-mark block"><Logo variant="mark" class="h-full" /></span>
+      <span class="flex flex-col leading-none">
+        <span class="text-base font-extrabold" style="font-weight:800">البرز خودرو</span>
+        <span dir="ltr" lang="en" class="mt-1 text-[9px] font-bold tracking-[0.3em] text-steel-300">ALBORZ AUTO</span>
+      </span>
+    </a>
     <nav aria-label="منوی اصلی" class="hidden lg:block">
       <ul class="flex items-center gap-1">
         {mainNav.map((n) => (
-          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} class:list={['inline-flex min-h-11 items-center rounded-full px-4 font-bold transition-colors hover:bg-white/10', isActive(n.href) ? 'bg-white/10 text-red-400' : 'text-white']}>{n.label}</a></li>
+          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} class:list={['inline-flex min-h-11 items-center rounded-full px-4 font-bold transition-colors hover:bg-white/10', isActive(n.href) ? 'glass glass-strong text-red-400' : 'text-white']}>{n.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -29,6 +36,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 </header>
 <script>
   const h = document.getElementById('site-header');
-  const onScroll = () => { if (h) h.toggleAttribute('data-compact', window.scrollY > 24); };
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const s = document.getElementById('hdr-sentinel');
+  if (h && s && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => h.toggleAttribute('data-compact', !e.isIntersecting)).observe(s);
+  }
 </script>

@@ -19,7 +19,7 @@ const hours = isTodo(site.hours) ? null : site.hours;
       <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo variant="full" />
-          <p class="mt-4 text-sm text-steel-300">{site.tagline} در {site.locality}، {site.region}.</p>
+          <p class="mt-4 text-sm text-steel-300">{site.tagline} در {site.locationLine}.</p>
         </div>
         <nav aria-label="دسترسی سریع">
           <h2 class="mb-3 text-base">دسترسی سریع</h2>
@@ -32,7 +32,7 @@ const hours = isTodo(site.hours) ? null : site.hours;
         <address class="not-italic">
           <h2 class="mb-3 text-base">تماس با ما</h2>
           <ul class="grid gap-3 text-sm text-steel-300">
-            <li class="flex gap-2"><Icon name="map-pin" size={18} class="mt-1 shrink-0 text-red-400" /><span>{isTodo(site.address) ? `${site.locality}، ${site.region}` : site.address}</span></li>
+            <li class="flex gap-2"><Icon name="map-pin" size={18} class="mt-1 shrink-0 text-red-400" /><span>{isTodo(site.address) ? site.locationLine : site.address}</span></li>
             {tel && <li class="flex gap-2"><Icon name="phone" size={18} class="mt-1 shrink-0 text-red-400" /><a href={tel} class="hover:text-white" dir="ltr">{shown}</a></li>}
             {hours && <li class="flex gap-2"><Icon name="clock" size={18} class="mt-1 shrink-0 text-red-400" /><span>{hours.map((h) => `${h.days}: ${faNum(h.open)} تا ${faNum(h.close)}`).join('، ')}</span></li>}
             <li><a href="/contact/#form" class="inline-flex min-h-11 items-center font-bold text-white hover:text-red-400">درخواست مشاوره</a></li>

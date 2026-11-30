@@ -41,3 +41,6 @@
 - F: lean home (hero, logo strip, models, equipment, services, process, CTA). Stats, FAQ teaser, why-us removed.
 - G: Embla carousels (auto-scroll logos, swipe models). H: menu rebuilt as glass side sheet at body level. I: dash-free copy + `npm run lint:copy` in prebuild; location Fardis.
 - Lighthouse mobile (preview): Perf 94, A11y 100, BP 100, SEO 100 (LCP 2.4s, CLS 0.036, TBT 110ms).
+
+## 2026-11-30 — Review after Stage 03b
+- stage-03c-fixes prompt; CLAUDE.md QA screenshot rule; qa/ ignored.

@@ -13,3 +13,5 @@ assets-source/cars/*.png
 assets-source/cars/*.webp
 assets-source/logos/
 assets-source/*.log
+
+qa/

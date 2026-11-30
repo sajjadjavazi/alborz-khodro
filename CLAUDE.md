@@ -9,6 +9,7 @@ Static, Persian (RTL), mobile-first, SEO-ready, ~10 page templates, one contact/
 2. **Do exactly the stage.** No extra features, no unrequested libraries. If something is missing or ambiguous, add it to `handoff/BACKLOG.md` (or "Open questions" in HANDOFF) and continue with the documented default.
 3. **End of every stage (mandatory):** `npm run build` passes with zero errors → update `handoff/HANDOFF.md` (state + next step), append to `handoff/CHANGELOG.md`, log any decision in `handoff/DECISIONS.md` → `git add -A && git commit` → `git push`.
 5. **One stage per session, then STOP.** Never start the next stage on your own. At the end, print for Sajjad (in Persian): what was done, what to check on localhost, and the exact next command + recommended effort (Stage 03 → High, all others → Medium).
+6. **Visual QA with screenshots (mandatory for any UI change).** Use Playwright against `npm run preview` to capture 375×812 and 1440×900 of every changed page + interaction states (menu open, hover, scrolled header, during navigation). Save to `qa/screenshots/<stage>/…` (git-ignored; the advisor reads this folder). Look at them yourself before saying a task is done.
 4. **Verify library APIs against official docs before using them** (Astro, Tailwind v4 change often). Prefer stable APIs over `experimental` ones.
 
 ## Stack (fixed — see docs/04-architecture.md)

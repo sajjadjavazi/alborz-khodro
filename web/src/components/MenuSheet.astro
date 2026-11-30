@@ -13,7 +13,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 ---
 <div id="menu-root" class="menu-root" aria-hidden="true">
   <div class="menu-backdrop" data-menu-close></div>
-  <aside class="menu-sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="منوی اصلی" inert>
+  <aside class="menu-sheet glass-blur" role="dialog" aria-modal="true" aria-label="منوی اصلی" inert>
     <div class="flex items-center justify-between px-5 py-4">
       <a href="/" aria-label="البرز خودرو، صفحه اصلی" class="block h-10"><Logo variant="mark" class="h-10" /></a>
       <button type="button" data-menu-close class="press glass grid size-11 place-items-center rounded-full" aria-label="بستن منو"><Icon name="close" size={22} /></button>

@@ -8,7 +8,7 @@ const tones = { navy: 'text-white', deep: 'bg-navy-900/55 text-white', mist: 'bg
 <section id={id} class:list={['relative py-[4.5rem] md:py-28', tones[tone], className]} aria-labelledby={heading && id ? `${id}-title` : undefined}>
   <Container class={containerClass}>
     {(heading || eyebrow) && (
-      <header class="reveal mb-9 max-w-3xl md:mb-14">
+      <header class="mb-9 max-w-3xl md:mb-14">
         {eyebrow && <p class:list={['mb-3 text-sm font-bold', tone === 'mist' ? 'text-red-700' : 'text-red-400']}>{eyebrow}</p>}
         {heading && <h2 id={id ? `${id}-title` : undefined} class="text-[length:var(--text-h2)]">{heading}</h2>}
         {intro && <p class:list={['mt-3', tone === 'mist' ? 'text-ink/70' : 'text-steel-300']}>{intro}</p>}
