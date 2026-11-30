@@ -33,7 +33,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund --ignore-scripts
       - run: npm run build
       - name: Rewrite root paths for /alborz-khodro/ and mark preview as noindex
         run: node scripts/pages-base.mjs dist /alborz-khodro
