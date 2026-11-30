@@ -43,3 +43,8 @@ Lovable (Claude plugin) evaluated 2026-11-30: not used for v1 (React SPA, Lovabl
 - Official Fownix logo and a better Exeed/BAIC/JAC emblem set if the client has files.
 - Replace generated-scene ImageSlots (G1 to G8) when images exist.
 - Plate cover uses an affine approximation; re-check if photos are swapped.
+
+## Added in Stage 03c
+- Official press car images and official Fownix logo (see D31, D32).
+- Hero reflection loads the car image a second time (lazy); could be replaced by a pre-baked reflection if bytes matter.
+- Credit line for CC BY-SA car photos still pending (see Stage 02 item).

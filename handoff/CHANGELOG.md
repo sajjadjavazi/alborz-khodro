@@ -44,3 +44,14 @@
 
 ## 2026-11-30 — Review after Stage 03b
 - stage-03c-fixes prompt; CLAUDE.md QA screenshot rule; qa/ ignored.
+
+## 2026-11-30 — Stage 03c (stability and polish)
+- QA: `web/scripts/shots.mjs` (playwright-core + Edge) writes qa/screenshots/03c/<block>/ at 375 and 1440 (top, full, scrolled, logos, models, equipment, menu, hover, midnav). Folders: 00-baseline, 01-glass-header, 05-logos, 06-hero-cars, 99-final.
+- Glass architecture: backdrop-filter only on header, menu sheet, sticky bar (+ menu backdrop). Faux glass elsewhere, in-card hover glow, no reveal/entrance animation, no smooth scroll, header compaction via IntersectionObserver, no blur-filter glows, grain without blend mode.
+- Header: fixed + spacer (no layout shift), logo and wordmark lockup on mobile and desktop, logo height derived from header height.
+- Logo master rebuilt with straight lines and few Beziers (logo-master.mjs); check image assets-source/logo-check-v2.png; icons, OG, plate regenerated.
+- Brand logos: fixed boxes, aspect-based ink balance, Dongfeng = emblem + DONGFENG, JAC = emblem + JAC side by side, list rendered x3 for a seamless Embla loop.
+- Cars: background removal (imgly, local) + same canvas/scale/baseline, transparent WebP, dealer plate, CSS backdrop and floor shadow; hero car floats with glow and reflection.
+- Address format «البرز، فردیس». Hero CTA one line on 375.
+- Fixed: package.json was missing embla-carousel-auto-scroll in 03b (build failed on a clean install).
+- Lighthouse mobile (preview): Perf 96, A11y 100, BP 100, SEO 100 (LCP 2.2s, CLS 0.019, TBT 100ms).

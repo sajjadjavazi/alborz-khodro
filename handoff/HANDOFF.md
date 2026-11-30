@@ -1,8 +1,8 @@
 # HANDOFF — current state (update at the end of EVERY session)
 
 ## Status
-- Current stage: **Stage 03b — DONE** (next: Stage 04)
-- Last updated: 2026-11-30 by Claude Code, Stage 03b completed.
+- Current stage: **Stage 03c DONE** (next: Stage 04)
+- Last updated: 2026-11-30 by Claude Code, Stage 03c completed.
 - Repo: https://github.com/sajjadjavazi/alborz-khodro (private; first push done in Stage 01).
 - Local URL: http://localhost:4321 (`cd web && npm run dev`); specimen at /dev/fonts/
 
@@ -23,9 +23,14 @@
   - **Needs AI enhancement** (backgrounds are the originals; background removal was blocked, D28): dongfeng-aeolus-ax7 (van and blue car beside), exeed-txl (bank storefront), chery-tiggo-8-pro (garage, painted floor text), jac-j7 (van behind), haval-h6 (night, low light), fownix-fx (parking lot). Best ones: geely-monjaro, baic-x55.
   - Logos: Fownix is a text wordmark (official file missing); JAC emblem is stacked (tall) because that is its lockup.
   - Hero uses the Monjaro photo (radial mask) until scene G1 exists.
+- [x] Stage 03c stability and polish. Lighthouse mobile (preview): Perf 96, A11y 100, BP 100, SEO 100. Screenshots for the advisor: `qa/screenshots/03c/` (00-baseline, 01-glass-header, 05-logos, 06-hero-cars, 99-final; git-ignored). Re-run: `npm run build && npm run preview -- --port 4322` then `node scripts/shots.mjs <name>` in web/.
+  - **Root causes found**: see D30 (too many backdrop-filter layers + blend/blur/reveal cost; card glow shadows bleeding; logo SVG intrinsic width; header height vs fixed logo size; no View Transitions existed).
+  - **Not done / needs you**: (a) official press car images (D31); (b) official Fownix logo (D32); (c) cutout flaws: chery-tiggo-8-pro (ghost at right rear wheel), dongfeng-aeolus-ax7 (thin leftover at right), haval-h6 and jac-j7 (small antenna/pole) can be improved by AI enhancement.
+  - Also fixed a latent bug: package.json lacked embla-carousel-auto-scroll (clean installs failed).
+  - Dev tooling added: playwright-core, @imgly/background-removal-node, fit-curve, potrace, svgo (all devDependencies, none shipped). `npm run cars` rebuilds car images.
 
 ## Next step
-**Run Stage 03c (effort: High):** `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-03c-fixes.md exactly.`
+Run Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-04-inner-pages.md exactly.`
 Then Stage 04 (Medium).
 
 ## Open questions (for Sajjad / client)
