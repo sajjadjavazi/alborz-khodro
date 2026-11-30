@@ -11,7 +11,7 @@ import { site } from '../../data/site';
 import { telHref } from '../../lib/contact';
 const tel = telHref();
 const scene = scenes.G1;
-const hero = brands.find((b) => b.slug === 'geely')!.models[0]; // car photo used until scene G1 exists
+const hero = brands.find((b) => b.slug === 'chery')!.models[0]; // Tiggo 8 Pro; car photo used until scene G1 exists
 ---
 <section class="relative isolate overflow-hidden">
   <div class="pointer-events-none absolute inset-0 -z-10" style="background:radial-gradient(45% 40% at 25% 62%, rgb(227 18 30 / .22), transparent 70%)"></div>
@@ -34,7 +34,7 @@ const hero = brands.find((b) => b.slug === 'geely')!.models[0]; // car photo use
         ? <Image src={scene} alt="مکانیک البرز خودرو کنار خودرو در سالن تعمیرگاه" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 92vw" class="relative rounded-xl" loading="eager" fetchpriority="high" />
         : hero.image
           ? <div class="relative">
-              <Image src={hero.image} alt="جیلی مونجارو" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 92vw" class="relative w-full" loading="eager" fetchpriority="high" />
+              <Image src={hero.image} alt="چری تیگو ۸ پرو" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 92vw" class="relative w-full" loading="eager" fetchpriority="high" />
               <div class="pointer-events-none absolute inset-x-0 overflow-hidden" style="top:84%;height:22%;-webkit-mask-image:linear-gradient(to bottom,rgb(0 0 0 / .32),transparent);mask-image:linear-gradient(to bottom,rgb(0 0 0 / .32),transparent)" aria-hidden="true">
                 <img src={hero.image.src} alt="" class="absolute left-0 w-full" style="top:-72.7%;transform:scaleY(-1)" loading="lazy" decoding="async" />
               </div>
