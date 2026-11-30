@@ -20,7 +20,8 @@
   - Home has no desktop (≥1024px) visual check yet beyond Lighthouse — please eyeball on localhost at 1280px.
 
 ## Next step
-Run Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-04-inner-pages.md exactly.`
+**Run Stage 03b first (effort: High):** `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-03b-fixes.md exactly.`
+Then Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-04-inner-pages.md exactly.`
 
 ## Open questions (for Sajjad / client)
 1. «تعمیرگاه مجاز» claim — confirm with client before using on site (legal). Until then: «تخصصی».
@@ -38,6 +39,19 @@ Run Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then exec
 - 🖼️ Every brand/model gets a real car photo from the internet; mechanic/garage scenes AI-generated in billboard style (docs/06-image-plan.md).
 - 🏷️ Generated scenes must carry Alborz Khodro branding: logo on garage walls, on uniforms, on equipment where natural; mechanics clean and neat (test image looked too dirty). Details: docs/06-image-plan.md §B. Nothing to generate now.
 - Stage 01 has NOT started yet.
+
+### 2026-11-30 (after Stage 03, phone review) → turned into docs/prompts/stage-03b-fixes.md
+- Logo: vectorize `based-images/alborz-khodro-logo-iamge.jpg` (cropped by Sajjad) and use everywhere.
+- Brand logos: English part only (no Chinese), emblem + wordmark composed if needed, uniform; JAC white-chip look rejected.
+- Car photos: same good angle for all, plates covered with an Alborz Khodro dealer plate, logo watermark top corner. Fownix FX = Chery Omoda 5.
+- Design: drop billboard-inspired shapes (cut corners). Soft radius everywhere + glassmorphism. Less dry, more fluid. Billboards = facts/colors only.
+- Home: lean landing; contact/hours/stats belong to their own pages.
+- Mobile menu doesn't work → fix + smooth glass sheet.
+- Carousels not swipeable on mobile, ugly scrollbar on desktop → Embla.
+- No dashes in any copy.
+- Location: Fardis, Alborz; "first" claims scoped to Alborz province.
+- Client questionnaire rewritten: docs/05-client-data-needed.md.
+- Page-specific tweaks: collect after Stage 06 in one batch.
 
 ## Known issues
 - Not checked in a real 1280px desktop browser (pane was ~550px wide) — check header nav at ≥1024px on localhost.

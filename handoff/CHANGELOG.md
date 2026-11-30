@@ -28,3 +28,6 @@
 - `components/home/`: Hero, BrandStrip (CSS marquee), ModelsCarousel (scroll-snap), FeaturedEquipment (road simulator large + glow), ServicesBento (mist), WhyUs, Process, Stats (all TODO), FaqTeaser (mist); + CtaBand. `index.astro` assembled, SEO title/description, AutoRepair + WebSite JSON-LD.
 - Contrast tokens red-400/red-700; footer links + banner close ≥44px.
 - Lighthouse (mobile, preview build, headless Edge): Perf 98 · A11y 100 · Best-practices 100 · SEO 100 (LCP 1.9s, CLS 0, TBT 10ms).
+
+## 2026-11-30 — Review after Stage 03
+- Design system v2 (glass, soft radius), stage-03b-fixes prompt, client questionnaire rewritten.

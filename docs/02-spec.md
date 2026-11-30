@@ -24,16 +24,15 @@ Trailing slash: always. URLs are English slugs (SEO-safe, shareable); page conte
 - G5 **Placeholder system**: component `<Todo>` renders client-missing data with a dashed outline + «به‌زودی» label in dev AND prod (so the client sees gaps). Image slots use `<ImageSlot label="عکس سالن تعمیرگاه" ratio="16/9">` (styled gradient + icon, no network image).
 - G6 **Opening-soon banner** (dismissible, top): «به‌زودی افتتاح می‌شویم» — controlled by `site.ts → openingSoon: true`.
 
-## 3. Home page (P1) sections in order
-1. **Hero**: H1 «تعمیرگاه تخصصی خودروهای چینی», sub «البرز خودرو — مجهز به پیشرفته‌ترین تجهیزات عیب‌یابی و سرویس»، two CTAs (مشاوره / تماس)، visual = brand diagonal red stripes + ImageSlot. Badges: «تجهیزات مدرن» «قطعات اورجینال» «متخصص خودروهای چینی».
-2. **Brand strip**: horizontally scrolling (CSS-only marquee, respects `prefers-reduced-motion`) **official logos** of all brands (uniform height, monochrome white on navy; original colors on hover/focus) → link /brands/.
-3. **Featured equipment** (the differentiator): 4 cards, road simulator emphasized as a large card; each → detail page.
-4. **Services bento grid**: 6–7 services with inline SVG icons → /services/.
-5. **Why us**: 4 points (تخصص خودروی چینی، تجهیزات روز، قطعات اورجینال، شفافیت هزینه — «دیگه هزینه اضافی نمی‌کنی»).
-6. **Process**: 4 steps (پذیرش → عیب‌یابی دقیق → تأیید هزینه با شما → تحویل و ضمانت).
-7. **Stats**: 4 counters — all `TODO_CLIENT` placeholders.
-8. **FAQ teaser**: 4 questions + link to /faq/.
-9. **CTA band**: «همین حالا مشاوره رایگان بگیرید» + form link + phone.
+## 3. Home page (P1) sections in order (lean, revised in Stage 03b)
+1. **Hero** (~100svh, mobile-first): H1 «تعمیرگاه تخصصی / خودروهای چینی», one-line sub, primary CTA «درخواست مشاوره» + glass «تماس», 3 glass trust pills, car cutout over light blob (or scene G1).
+2. **Brand logo strip**: Embla auto-scroll, white English logos on glass tiles.
+3. **Models carousel**: Embla, CarCards.
+4. **Featured equipment**: road simulator large glass card + 3 compact.
+5. **Services**: compact glass grid (icon + title), link to /services/.
+6. **Process**: 4 steps.
+7. **CTA band**: glass panel with red glow.
+Removed from home: Stats, FAQ teaser, long Why-us. No `<Todo>` boxes on the home page.
 
 ## 4. Content rules
 - Known content: use real text from `docs/01-brand-data.md`. Unknown: Persian lorem ipsum from `web/src/data/lorem.ts`, visibly wrapped in `<Todo>` where it is factual data (phones, hours, specs). Marketing prose may be well-written draft copy (not lorem) when it only restates known facts.
@@ -58,7 +57,7 @@ Trailing slash: always. URLs are English slugs (SEO-safe, shareable); page conte
 - S5 One H1 per page, logical heading order, descriptive Persian link text.
 - S6 Images: Astro `<Image>`/`<Picture>` (AVIF/WebP), width/height set, lazy except LCP.
 - S7 Favicons + `site.webmanifest` + `theme-color` = navy.
-- S8 Target keywords (fa): تعمیرگاه خودرو چینی کرج، تعمیرگاه تخصصی چری، تعمیر جیلی مونجارو، تعمیرگاه هاوال H6، کاتالیزشور، شستشوی رسوب موتور، شبیه ساز جاده خودرو، البرز خودرو.
+- S8 Target keywords (fa): تعمیرگاه خودرو چینی فردیس، تعمیرگاه خودرو چینی کرج، تعمیرگاه خودرو چینی البرز، تعمیرگاه تخصصی چری، تعمیر جیلی مونجارو، تعمیرگاه هاوال H6، کاتالیزشور، شستشوی رسوب موتور، شبیه ساز جاده خودرو، البرز خودرو.
 - S9 Dev-only pages (`/dev/*`) must not be built in production (`noindex` + excluded).
 
 ## 7. Non-functional

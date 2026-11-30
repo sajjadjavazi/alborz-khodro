@@ -23,3 +23,7 @@
 | D20 | 2026-11-30 | Added contrast tokens `--color-red-400 #ff5a63` (small text on navy) and `--color-red-700 #c40f1a` (small text on light); `red-500/600` stay for large text/fills only | Lighthouse color-contrast flagged 3.7–4.4:1 |
 | D21 | 2026-11-30 | Home `<title>` set via new `rawTitle` prop (SeoHead/BaseLayout) to match spec «البرز خودرو \| تعمیرگاه تخصصی خودروهای چینی در کرج» | Spec wording differs from the «page \| brand» pattern |
 | D22 | 2026-11-30 | Marquee track forced `direction:ltr` (loop = translateX(-50%) of two copies); duplicate copy hidden + aria-hidden; under reduced-motion becomes a centered wrap | RTL would reverse the loop math |
+| D23 | 2026-11-30 | Glass design system v2 (billboard style dropped: no clip-paths, stripes). Mapped from 03b "D12" | Sajjad review of Stage 03 |
+| D24 | 2026-11-30 | Embla carousels (embla-carousel + auto-scroll) replace CSS marquee/scroll-snap. Mapped from 03b "D13" | Touch swipe + no scrollbar |
+| D25 | 2026-11-30 | No dashes as separators in user-facing copy; enforced by `npm run lint:copy` in prebuild. Mapped from 03b "D14" | Sajjad copy rule |
+| D26 | 2026-11-30 | Location is Fardis (فردیس), Alborz; "first" claims scoped to استان البرز. Mapped from 03b "D15" | Client fact |

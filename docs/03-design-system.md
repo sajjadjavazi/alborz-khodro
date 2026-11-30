@@ -1,49 +1,54 @@
-# 03 — Design System
+# 03 — Design System (v2, revised 2026-11-30 after Stage 03 review)
 
-## Direction: "Premium Motorsport Workshop"
-Dark navy canvas + precise red accents + diagonal "speed stripes" taken straight from the client's billboards — but executed with the restraint of global premium automotive sites.
-Reference patterns (do NOT fetch these sites; patterns are summarized here):
-- **Porsche / Porsche Service**: huge confident headlines, generous whitespace, thin dividers, model names as typographic objects.
-- **Mercedes-AMG / BMW M**: dark UI, single accent color, full-bleed imagery, angled cut shapes.
-- **Tesla service / Apple**: one idea per section, short copy, large CTA buttons.
-- **Firestone / Midas (US service chains)**: service grid with icons, trust strip, "book appointment" always reachable, local SEO blocks (hours/address).
-Translate to RTL: everything mirrors (stripes slant toward the left-top, arrows point left for "forward").
+## Direction: "Modern Glass Automotive"
+- The billboards were **only a source of facts + brand colors**. Do NOT imitate their layout, angled cuts, speed stripes or busy poster style.
+- Target feel: premium, soft, fluid, airy — modern product sites (Apple, Tesla, Linear, Vercel, Arc) applied to automotive. Dark navy canvas, **frosted-glass surfaces**, soft rounded shapes, red used sparingly as light/glow and for the primary CTA.
+- Mobile is the primary canvas (360–430px). Every section must look designed for a phone, not shrunk from desktop.
 
-## Tokens (CSS variables in `web/src/styles/global.css`, exposed to Tailwind v4 via `@theme`)
-| Token | Value (refine in Stage 1 from pixel sampling) | Use |
+## Tokens (CSS variables in `web/src/styles/global.css` via `@theme`)
+| Token | Value | Use |
 |---|---|---|
-| `--color-navy-950` | `#0D0C2B` | page background (darkest) |
-| `--color-navy-900` | `#16154A` | sections |
-| `--color-navy-800` | `#1F1D5E` | brand navy (billboard) / cards |
-| `--color-navy-700` | `#2C2A78` | borders, hover |
-| `--color-red-600` | `#E3121E` | brand red: logo, CTA bg, stripes |
-| `--color-red-500` | `#F0323C` | hover / red text on navy (check contrast) |
-| `--color-ink` | `#0B0B14` | text on light sections |
-| `--color-mist` | `#F4F5FA` | light sections bg |
+| `--color-navy-950` | `#0A0B2E` | page background |
+| `--color-navy-900` | `#12133F` | deep sections |
+| `--color-navy-800` | `#1F1D5E` | brand navy |
+| `--color-navy-700` | `#2C2A78` | hover |
+| `--color-red-600` | `#E3121E` | brand red: primary CTA, logo |
+| `--color-red-500` | `#F0323C` | hover, glows |
 | `--color-steel-300` | `#A9ADC8` | secondary text on navy |
-| `--radius-card` | `14px` | cards (billboards use sharp+angled: combine with clip-path cuts) |
-| `--cut` | `clip-path: polygon(…)` 12px corner cut | signature "angled corner" on buttons/cards |
-Mode: **dark-first** (navy). Light `mist` sections allowed to break rhythm (e.g., services, FAQ).
+| `--color-mist` | `#F4F5FA` | rare light surfaces |
+| `--glass-bg` | `rgb(255 255 255 / 0.06)` | glass fill |
+| `--glass-bg-strong` | `rgb(255 255 255 / 0.10)` | header, menu sheet, active |
+| `--glass-border` | `rgb(255 255 255 / 0.12)` | 1px hairline |
+| `--glass-highlight` | `inset 0 1px 0 rgb(255 255 255 / 0.10)` | top inner light |
+| `--glass-blur` | `16px` (`10px` for repeated list items on mobile) | `backdrop-filter: blur() saturate(140%)` |
+| `--radius-sm` | `12px` | inputs, small chips |
+| `--radius-md` | `18px` | buttons |
+| `--radius-lg` | `24px` | cards |
+| `--radius-xl` | `32px` | hero panels, sheets |
+| `--radius-pill` | `999px` | badges, tabs |
+| `--shadow-glow-red` | `0 10px 40px -10px rgb(227 18 30 / 0.55)` | primary CTA, featured card |
+
+**Shape rule:** all corners soft and rounded on every side. No clip-path cuts, no sharp/angled corners anywhere.
+**Glass rule:** cards, header, menu, badges, carousel tiles, form fields = glass. Always a fallback (`@supports not (backdrop-filter: blur(1px))` → solid `navy-800/90%`). Max ~6 blurred elements per mobile viewport (perf).
+
+## Background
+Layered, soft and alive (CSS only): navy-950 base + 2–3 large blurred radial "light blobs" (navy-700 and low-opacity red) placed per section + very subtle grain (tiny inline SVG noise). No diagonal stripes.
 
 ## Typography
-- Decision path (Stage 1 builds `/dev/fonts` specimen to confirm):
-  Rule: **free/OFL fonts only** (Sajjad: no paid fonts now). Target look = *Peyda* (geometric, bold, round bowls, like the billboards) — Peyda itself is commercial-only, so NOT used.
-  1. **Default**: *Readex Pro* (OFL, variable 160–700; geometric "techy" Arabic-script + matching Latin from Lexend — perfect for mixing «تیگو ۸ پرو» with "Tiggo 8 Pro"). Must verify Persian glyphs (پ چ ژ گ ک ی) and Persian digits.
-  2. **Alternative**: *Estedad* (OFL, variable, Persian-native geometric — closest free shape to Peyda in bold weights; use as primary if Readex Pro fails the Persian check).
-  3. Optional display accent for 1–2 big numbers/badges only: *Lalezar* (OFL) — only if it looks right in the specimen; otherwise skip.
-  Not using: Vazirmatn (client finds it dry) — keep only as system fallback in the font stack.
-- Font stack: `"Estedad", "Readex Pro", "Vazirmatn", Tahoma, sans-serif` (Stage 01 verdict: Estedad primary, see DECISIONS D11). Self-host woff2 in `web/public/fonts/`.
-- Scale (mobile → desktop, `clamp()`): display 36→64, h1 30→52, h2 24→38, h3 19→24, body 16→17, small 14. Line-height Persian body 1.9, headings 1.35. Never letter-space Persian; `ALBORZ AUTO` Latin uses `tracking-[0.3em]`.
+- Font: **Estedad** (OFL, variable), chosen in Stage 01 (D11). Readex Pro fallback only.
+- Scale (`clamp()`): display 38→68, h1 32→54, h2 26→40, h3 19→24, body 16→17, small 14. Body line-height 1.9, headings 1.3, heading weight 800–900. Section spacing on mobile 72–96px.
+- `ALBORZ AUTO` tracking 0.3em; other Latin normal.
+- **Copy rule: never use dashes (— – or " - ") as separators in any text** (titles, descriptions, meta, alt, eyebrows). Use a comma, «:», or split into two lines.
 
-## Signature visual elements
-1. **Speed stripes**: 2–3 parallel red diagonal bars (CSS gradients / SVG), used in hero, section dividers, CTA band.
-2. **Angled cut corners** on buttons/cards (clip-path).
-3. **Red glow**: subtle `box-shadow`/radial gradient behind featured equipment (neon garage feel from billboards).
-4. **Brand logos**: official logos, normalized: same visual height (optical sizing per logo via a `scale` field in brands.ts), centered in equal tiles. On navy: monochrome white (`filter: brightness(0) invert(1)` or a white SVG variant); on light tiles / hover: original colors. Cards also show the model name large in Latin (e.g., "H6") with Persian name small.
-5. Icons: one consistent inline-SVG set, 1.75px stroke, 24px grid (draw simple custom ones or copy MIT-licensed Lucide/Tabler paths into `src/components/icons/`; record license in DECISIONS).
+## Components (all glass + soft radius)
+Container, Section, GlassCard, Button (primary = solid red + glow; secondary = glass; ghost = text + arrow), Badge (glass pill), Logo, BrandLogo (white mono), Icon, CarCard, EquipmentCard, ServiceCard, StepList, FaqList, CtaBand, Breadcrumbs, ImageSlot, Todo, Header (glass, sticky, compacts on scroll), MobileMenu (glass sheet), StickyCta (glass bar), Footer, SeoHead, ContactForm, Carousel (Embla).
 
-## Components (build once, reuse)
-Container, Section(tone: navy|deep|mist), Button(variant: primary|ghost|outline, size), Badge, Stripes, Logo(variant: full|mark|mono), Icon, Card, EquipmentCard, ServiceCard, BrandCard, StepList, StatGrid, FaqList, CtaBand, Breadcrumbs, ImageSlot, Todo, Header, MobileMenu, StickyCta, Footer, SeoHead, ContactForm.
+## Carousels (Embla)
+- `embla-carousel` + `embla-carousel-auto-scroll` (logos) + `embla-carousel-autoplay` (optional). Tiny, framework-agnostic, native touch/drag, supports RTL (`direction: 'rtl'`). Verify API in official docs before use.
+- Touch swipe on mobile, mouse drag on desktop, **no visible scrollbars**, prev/next glass buttons only on ≥768px.
+- Brand logo strip: continuous auto-scroll, pauses on touch/hover, swipeable, loops.
+- Models carousel: swipe with snap, next card peeks (~82% card width on mobile), loop.
+- Reduced motion: no auto-scroll.
 
 ## Motion
-CSS-only: fade/slide-in on scroll via `@starting-style`/`animation-timeline: view()` where supported, else static. Durations 200–400ms. All disabled under `prefers-reduced-motion`.
+Soft: 250–450ms, `cubic-bezier(.22,1,.36,1)`. Fade+rise on scroll, hover lift on cards (desktop), press scale .98 on touch. All off under `prefers-reduced-motion`.

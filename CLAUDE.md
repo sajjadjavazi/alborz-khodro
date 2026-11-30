@@ -37,5 +37,8 @@ D:\Alborz-Khodro\            ← git repo root (github.com/sajjadjavazi/alborz-k
 - Use Persian ی/ک (not Arabic ي/ك) and ZWNJ (نیم‌فاصله) correctly: «خودروهای»، «می‌کنیم».
 - Every piece of not-yet-known client data lives in `web/src/data/*.ts` and is marked `TODO_CLIENT`. Never hard-code phone/address/hours inside components.
 - Components: PascalCase `.astro` in `web/src/components/`. Data in `web/src/data/`. Pages in `web/src/pages/`.
+- Design comes from docs/03-design-system.md only. based-images/ are a source of facts and colors, never of layout or style.
+- No dashes (— – ' - ') as separators in any user-facing text.
+- Location: Fardis (فردیس), Alborz province. "First/best" claims are scoped to استان البرز.
 - Commits: Conventional Commits in English (`feat:`, `fix:`, `docs:`, `chore:`), one commit per stage minimum.
 - Windows machine: use npm scripts; avoid bash-only syntax in package.json scripts.
