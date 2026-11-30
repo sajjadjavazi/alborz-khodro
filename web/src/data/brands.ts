@@ -22,12 +22,12 @@ const m = (slug: string, nameFa: string, nameEn: string): Model => ({ slug, name
 
 // logoScale: optical balance inside equal-height tiles (1 = fit height).
 export const brands: Brand[] = [
-  { slug: 'chery', nameFa: 'چری', nameEn: 'Chery', logo: chery, logoScale: 1.15, models: [m('chery-tiggo-8-pro', 'تیگو ۸ پرو', 'Tiggo 8 Pro')] },
-  { slug: 'geely', nameFa: 'جیلی', nameEn: 'Geely', logo: geely, logoScale: 0.9, models: [m('geely-monjaro', 'مونجارو', 'Monjaro')] },
-  { slug: 'jac', nameFa: 'جک', nameEn: 'JAC', logo: jac, logoScale: 1.5, models: [m('jac-j7', 'جی ۷', 'J7')] },
-  { slug: 'haval', nameFa: 'هاوال', nameEn: 'Haval', logo: haval, logoScale: 0.85, models: [m('haval-h6', 'اچ ۶', 'H6')] },
-  { slug: 'exeed', nameFa: 'اکسید', nameEn: 'Exeed', logo: exeed, logoScale: 0.85, models: [m('exeed-txl', 'تی‌ایکس‌ال', 'TXL')] },
-  { slug: 'dongfeng', nameFa: 'دانگ‌فنگ', nameEn: 'Dongfeng', logo: dongfeng, logoScale: 1.1, models: [m('dongfeng-aeolus-ax7', 'آئولوس ای‌ایکس ۷', 'Aeolus AX7')] },
+  { slug: 'chery', nameFa: 'چری', nameEn: 'Chery', logo: chery, models: [m('chery-tiggo-8-pro', 'تیگو ۸ پرو', 'Tiggo 8 Pro')] },
+  { slug: 'geely', nameFa: 'جیلی', nameEn: 'Geely', logo: geely, models: [m('geely-monjaro', 'مونجارو', 'Monjaro')] },
+  { slug: 'jac', nameFa: 'جک', nameEn: 'JAC', logo: jac, models: [m('jac-j7', 'جی ۷', 'J7')] },
+  { slug: 'haval', nameFa: 'هاوال', nameEn: 'Haval', logo: haval, models: [m('haval-h6', 'اچ ۶', 'H6')] },
+  { slug: 'exeed', nameFa: 'اکسید', nameEn: 'Exeed', logo: exeed, models: [m('exeed-txl', 'تی‌ایکس‌ال', 'TXL')] },
+  { slug: 'dongfeng', nameFa: 'دانگ‌فنگ', nameEn: 'Dongfeng', logo: dongfeng, models: [m('dongfeng-aeolus-ax7', 'آئولوس ای‌ایکس ۷', 'Aeolus AX7')] },
   { slug: 'fownix', nameFa: 'فونیکس', nameEn: 'Fownix', models: [m('fownix-fx', 'اف‌ایکس', 'FX')] },
-  { slug: 'baic', nameFa: 'بایک', nameEn: 'BAIC', logo: baic, logoScale: 0.9, models: [m('baic-x55', 'ایکس ۵۵', 'X55')] },
+  { slug: 'baic', nameFa: 'بایک', nameEn: 'BAIC', logo: baic, models: [m('baic-x55', 'ایکس ۵۵', 'X55')] },
 ];

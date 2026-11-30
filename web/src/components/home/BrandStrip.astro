@@ -3,18 +3,20 @@ import Container from '../Container.astro';
 import Carousel from '../Carousel.astro';
 import BrandLogo from '../BrandLogo.astro';
 import { brands } from '../../data/brands';
+// Embla loop needs the track to be wider than the viewport: the list is rendered 3 times (copies are aria-hidden).
+const copies = [0, 1, 2];
 ---
 <section class="relative py-8 md:py-12" id="brand-strip" aria-label="برندهای تحت پوشش">
   <Container>
     <p class="mb-5 text-center text-sm text-steel-300">تعمیر تخصصی خودروهای چینی موجود در ایران</p>
   </Container>
   <Carousel label="برندهای تحت پوشش" autoScroll speed={0.6} class="mx-auto max-w-[110rem]">
-    {brands.map((b) => (
-      <div class="embla__slide ps-3">
-        <a href="/brands/" class="logo-tile glass press w-44 sm:w-52" aria-label={`${b.nameFa}، ${b.nameEn}`} draggable="false">
-          <BrandLogo brand={b} height={34} />
+    {copies.flatMap((c) => brands.map((b) => (
+      <div class="embla__slide ps-4" aria-hidden={c > 0 ? 'true' : undefined}>
+        <a href="/brands/" class="logo-tile glass press" aria-label={c === 0 ? `${b.nameFa}، ${b.nameEn}` : undefined} tabindex={c > 0 ? -1 : undefined} draggable="false">
+          <BrandLogo brand={b} />
         </a>
       </div>
-    ))}
+    )))}
   </Carousel>
 </section>

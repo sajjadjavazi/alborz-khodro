@@ -19,7 +19,7 @@ const Tag = href ? 'a' : 'article';
     <span class="pointer-events-none absolute left-3 top-3 h-7 text-white opacity-80" aria-hidden="true"><Logo variant="mark" mono class="h-full" /></span>
   </div>
   <div class="grid gap-3 p-4 md:p-5">
-    <BrandLogo brand={brand} height={28} class="justify-self-start" />
+    <BrandLogo brand={brand} size="card" class="justify-self-start" />
     {model && (
       <p class="leading-tight">
         <span dir="ltr" lang="en" class="block text-right text-2xl font-extrabold" style="font-weight:800">{model.nameEn}</span>

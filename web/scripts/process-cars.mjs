@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const OUT_W = 1600, OUT_H = 1067, WORK_W = 2400;
 const mark = readFileSync('src/assets/brand/logo-mark.svg', 'utf8');
-const markD = mark.match(/ d="([^"]*)"/)[1]; const [, , mw, mh] = mark.match(/viewBox="([^"]*)"/)[1].split(' ').map(Number);
+const markD = mark.match(/ d="([^"]*)"/)[1]; const [mx, my, mw, mh] = mark.match(/viewBox="([^"]*)"/)[1].split(' ').map(Number);
 
 // car bbox as fractions of the ORIGINAL image [x0,y0,x1,y1]; flip = mirror so the car faces left.
 // manual plate quads (fractions of original: TL,TR,BL,BR) for plates that are not blue.
@@ -53,7 +53,7 @@ function plateSvg(quad, EX) {
   return `<g transform="matrix(${a} ${b} ${c} ${d} ${tl[0]} ${tl[1]})">
     <rect x="0" y="0" width="${PW}" height="${PH}" rx="16" fill="#fff" stroke="#0A0B2E" stroke-width="7"/>
     <rect x="12" y="12" width="${PW - 24}" height="${PH - 24}" rx="9" fill="none" stroke="#E3121E" stroke-width="3"/>
-    <g transform="translate(34 ${(PH - markH) / 2}) scale(${markW / mw})"><path fill="#E3121E" fill-rule="evenodd" d="${markD}"/></g>
+    <g transform="translate(34 ${(PH - markH) / 2}) scale(${markW / mw}) translate(${-mx} ${-my})"><path fill="#E3121E" fill-rule="evenodd" d="${markD}"/></g>
     <text x="270" y="${PH / 2 + 17}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="46" letter-spacing="3" fill="#0A0B2E">ALBORZ</text>
     <text x="270" y="${PH / 2 + 47}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="25" letter-spacing="9" fill="#E3121E">AUTO</text></g>`;
 }

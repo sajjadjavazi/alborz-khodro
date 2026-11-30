@@ -52,7 +52,7 @@ import { TODO } from '../../data/types';
     <div class="mt-6 grid gap-4"><EquipmentCard item={equipment[0]} large /><div class="grid gap-4 md:grid-cols-3">{equipment.slice(1).map((e) => <EquipmentCard item={e} />)}</div></div>
   </Section>
   <Section heading="Brands (white SVG on glass)">
-    <div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">{brands.map((b) => <div class="logo-tile glass"><BrandLogo brand={b} height={34} /></div>)}</div>
+    <div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">{brands.map((b) => <div class="logo-tile glass"><BrandLogo brand={b} /></div>)}</div>
     <Carousel label="Models" arrows>{brands.map((b) => <div class="embla__slide basis-[82%] ps-4 sm:basis-1/3"><CarCard brand={b} /></div>)}</Carousel>
   </Section>
   <CtaBand />

@@ -14,8 +14,9 @@ const cfg = {
   haval: { pieces: [{ src: 'haval.svg', crop: [0, 0, 1, 1] }] },
   exeed: { pieces: [{ src: 'exeed.png', crop: [0, 0, +(process.env.EXEED_X ?? 0.74), 1] }] },
   baic: { pieces: [{ src: 'baic.png', crop: [0, 0, +(process.env.BAIC_X ?? 0.45), 1] }] },
-  jac: { pieces: [{ src: 'jac.png', crop: [0, 0, 1, 1], mode: 'alpha-dark' }] },
-  dongfeng: { pieces: [{ src: 'dongfeng.svg', crop: [0, 0, 0.27, 1] }, { src: 'dongfeng.svg', crop: [0.3, 0.73, 1, 1], scaleTo: 0.55 }] },
+  // JAC: star emblem (top) + JAC letters (bright letters inside the oval badge), side by side
+  jac: { pieces: [{ src: 'jac.png', crop: [0, 0, 1, +(process.env.JAC_Y ?? 0.42)], mode: 'alpha-dark' }, { src: 'jac.png', crop: [0.2, 0.52, 0.8, 0.72], mode: 'alpha-light', lightMin: +(process.env.JAC_L ?? 150), scaleTo: 0.4 }] },
+  dongfeng: { pieces: [{ src: 'dongfeng.svg', crop: [0, 0, 0.27, 1] }, { src: 'dongfeng.svg', crop: [0.3, 0.73, +(process.env.DF_X ?? 0.71), 1], scaleTo: 0.4 }] },
 };
 
 async function maskOf(p) {
@@ -28,7 +29,9 @@ async function maskOf(p) {
   for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
     const i = ((y + y0) * info.width + (x + x0)) * 4; const a = data[i + 3];
     let on = a > 128;
-    if (on && p.mode === 'alpha-dark') on = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) < 150;
+    const lum = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+    if (on && p.mode === 'alpha-dark') on = lum < 150;
+    if (on && p.mode === 'alpha-light') on = lum >= (p.lightMin ?? 150);
     if (on) out[y * cw + x] = 0;
   }
   const trimmed = await sharp(out, { raw: { width: cw, height: ch, channels: 1 } }).trim({ background: '#ffffff', threshold: 5 }).png().toBuffer({ resolveWithObject: true });

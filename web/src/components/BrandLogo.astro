@@ -1,22 +1,27 @@
 ---
 import type { Brand } from '../data/brands';
-// All logos are single-color inline SVGs (currentColor, white on glass). Box height is fixed so every brand
-// aligns; logoScale gives optical balance; max-width keeps very wide wordmarks inside their tile.
-interface Props { brand: Brand; height?: number; class?: string }
-const { brand, height = 40, class: className = '' } = Astro.props;
+// Every logo lives in a FIXED box (strip: 120x44 mobile, 160x56 desktop; card: 96x34 / 112x38). The SVG never decides
+// its own width: it is sized inside the box so all brands carry about the same visible ink area (aspect-based), then
+// nudged by brand.logoScale. Single-color inline SVG (currentColor), white on dark.
+interface Props { brand: Brand; size?: 'strip' | 'card'; class?: string }
+const { brand, size = 'strip', class: className = '' } = Astro.props;
+const R = 2.86; // box aspect (w/h)
+const INK = 0.36; // target ink area as a fraction of the box
 const svg = brand.logo;
-let box = '';
-let inner = '';
+let hf = 1, wf = 1, inner = '';
 if (svg) {
   const vb = svg.match(/viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+) ([\d.]+)"/);
-  const ratio = vb ? Number(vb[1]) / Number(vb[2]) : 3;
-  const h = Math.round(height * (brand.logoScale ?? 1));
-  box = `height:${h}px;aspect-ratio:${ratio.toFixed(3)};max-width:100%`;
-  inner = svg.replace('<svg ', '<svg class="block h-full w-full" aria-hidden="true" focusable="false" ');
+  const r = vb ? Number(vb[1]) / Number(vb[2]) : 3;
+  hf = Math.sqrt((INK * R) / r);
+  if ((r * hf) / R > 1) hf = R / r; // too wide: fit width
+  hf = Math.min(1, hf * (brand.logoScale ?? 1));
+  wf = Math.min(1, (r * hf) / R);
+  if (wf === 1) hf = Math.min(1, R / r);
+  inner = svg.replace('<svg ', '<svg preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ');
 }
 ---
-<span class:list={['inline-flex items-center justify-center text-white', className]} style={`height:${height}px;max-width:100%`} role="img" aria-label={`لوگوی ${brand.nameFa} (${brand.nameEn})`}>
+<span class:list={['brand-logo', `brand-logo--${size}`, className]} style={`--hf:${hf.toFixed(3)};--wf:${wf.toFixed(3)}`} role="img" aria-label={`لوگوی ${brand.nameFa} (${brand.nameEn})`}>
   {svg
-    ? <span class="block" style={box} set:html={inner} />
-    : <span dir="ltr" lang="en" class="font-extrabold tracking-[0.12em]" style={`font-size:${Math.round(height * 0.5)}px`}>{brand.nameEn.toUpperCase()}</span>}
+    ? <span class="brand-logo__ink" set:html={inner} />
+    : <span dir="ltr" lang="en" class="brand-logo__text">{brand.nameEn.toUpperCase()}</span>}
 </span>
