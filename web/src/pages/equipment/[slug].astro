@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { item } = Astro.props;
 ---
 <PageLayout title={item.title} seoTitle={item.seo.title} description={item.seo.description} intro={item.short} crumbs={[{ label: 'تجهیزات', href: '/equipment/' }]} jsonLd={[faqSchema(item.faq)]}>
-  <Section tone="deep">
+  <Section>
     <p class="max-w-2xl text-steel-300">{item.problem}</p>
   </Section>
   <Wip note="صفحهٔ کامل این دستگاه در مرحلهٔ ۴ ساخته می‌شود." />

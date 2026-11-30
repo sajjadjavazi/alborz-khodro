@@ -31,3 +31,13 @@
 
 ## 2026-11-30 — Review after Stage 03
 - Design system v2 (glass, soft radius), stage-03b-fixes prompt, client questionnaire rewritten.
+
+## 2026-11-30 — Stage 03b (review fixes)
+- A: CLAUDE.md conventions, brand data (Fardis, Fownix FX = Chery Omoda 5, J7 = Sehol A5), lean home spec, DECISIONS D23 to D26.
+- B: logo mark traced from the client's photo (potrace + svgo), white variant, favicon + PNG icons, OG image. Comparison: assets-source/logo-check.png.
+- C: all brand logos are white single-color English SVG (traced); Fownix = text wordmark (no official file found).
+- D: 8 car photos uniform (face left, 3:2, car ~90% width, dealer plate baked in, navy grade). Background removal NOT done (install blocked).
+- E: glass design system v2 (no clip-paths or stripes), layered bg + grain, GlassCard/CarCard etc.
+- F: lean home (hero, logo strip, models, equipment, services, process, CTA). Stats, FAQ teaser, why-us removed.
+- G: Embla carousels (auto-scroll logos, swipe models). H: menu rebuilt as glass side sheet at body level. I: dash-free copy + `npm run lint:copy` in prebuild; location Fardis.
+- Lighthouse mobile (preview): Perf 94, A11y 100, BP 100, SEO 100 (LCP 2.4s, CLS 0.036, TBT 110ms).

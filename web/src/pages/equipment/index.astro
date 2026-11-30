@@ -6,8 +6,8 @@ import { equipment } from '../../data/equipment';
 const [lead, ...rest] = equipment;
 ---
 <PageLayout title="تجهیزات تخصصی" seoTitle="تجهیزات تخصصی تعمیرگاه" description="دستگاه‌های پیشرفته البرز خودرو: شبیه‌ساز جاده، رسوب‌زدای کانال روغن موتور، کاتالیزشور و رادیاتورشور." intro="مجهز به دستگاه‌های پیشرفته و مدرن، برای عیب‌یابی دقیق و تعمیر بدون هزینهٔ اضافی.">
-  <Section tone="deep">
-    <div class="grid gap-6">
+  <Section>
+    <div class="grid gap-4 md:gap-6">
       <EquipmentCard item={lead} large />
       <div class="grid gap-6 md:grid-cols-3">{rest.map((e) => <EquipmentCard item={e} />)}</div>
     </div>

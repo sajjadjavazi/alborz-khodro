@@ -1,11 +1,12 @@
 ---
 import Icon from './icons/Icon.astro';
 import type { Service } from '../data/services';
-interface Props { service: Service; class?: string; href?: string }
-const { service, class: className = '', href = '/services/' } = Astro.props;
+// Compact glass tile: icon + title (short description optional for the full services page).
+interface Props { service: Service; class?: string; href?: string; showText?: boolean }
+const { service, class: className = '', href = '/services/', showText = false } = Astro.props;
 ---
-<a href={href} class:list={['group clip-cut block bg-navy-800 p-6 ring-1 ring-white/10 transition duration-300 hover:-translate-y-0.5 hover:bg-navy-700', className]}>
-  <span class="mb-4 grid size-12 place-items-center bg-red-600 text-white"><Icon name={service.icon} size={26} /></span>
-  <h3 class="text-[length:var(--text-h3)] font-bold">{service.title}</h3>
-  <p class="mt-2 text-sm text-steel-300">{service.short}</p>
+<a href={href} class:list={['glass glass-hover press group flex flex-col gap-3 rounded-lg p-4 md:p-5', className]}>
+  <span class="grid size-12 place-items-center rounded-md bg-red-600/90 text-white shadow-[var(--shadow-glow-red)]"><Icon name={service.icon} size={26} /></span>
+  <h3 class="text-base font-bold leading-snug md:text-lg">{service.title}</h3>
+  {showText && <p class="text-sm text-steel-300">{service.short}</p>}
 </a>

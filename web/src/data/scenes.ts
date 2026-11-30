@@ -1,5 +1,5 @@
 // Generated billboard-style scenes G1..G8 (docs/06-image-plan.md §B).
-// Files are optional: drop webp into src/assets/scenes/<id>.webp (≤1600px) — missing ids fall back to <ImageSlot>.
+// Files are optional: drop webp into src/assets/scenes/<id>.webp (≤1600px), missing ids fall back to <ImageSlot>.
 import type { ImageMetadata } from 'astro';
 
 const found = import.meta.glob<{ default: ImageMetadata }>('../assets/scenes/*.{webp,jpg,png}', { eager: true });

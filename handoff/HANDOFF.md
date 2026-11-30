@@ -1,8 +1,8 @@
 # HANDOFF — current state (update at the end of EVERY session)
 
 ## Status
-- Current stage: **Stage 03 — DONE** (next: Stage 04)
-- Last updated: 2026-11-30 by Claude Code — Stage 03 completed.
+- Current stage: **Stage 03b — DONE** (next: Stage 04)
+- Last updated: 2026-11-30 by Claude Code, Stage 03b completed.
 - Repo: https://github.com/sajjadjavazi/alborz-khodro (private; first push done in Stage 01).
 - Local URL: http://localhost:4321 (`cd web && npm run dev`); specimen at /dev/fonts/
 
@@ -17,10 +17,15 @@
 - [x] Stage 02: data files, layouts, 25 components, stub pages for all routes, `/dev/components/` showcase, brand logos (7/8) + car photos (6/8), lib/seo+schema+contact. Build passes (15 pages, no /dev/). Verified: mobile menu (open/Esc/trap/scroll-lock), phone in `site.ts` propagates to header/menu/sticky/CtaBand/schema.
 - [x] Stage 03: home page, 9 sections + models carousel (components/home/). Lighthouse mobile (preview build): **Perf 98, A11y 100, BP 100, SEO 100**; LCP 1.9s, CLS 0. Checked at 375px: no horizontal scroll; footer/banner tap targets raised to 44px.
   - **Placeholders to review**: hero image (G1 missing → ImageSlot), equipment images (G2–G5 → ImageSlot), JAC J7 + Fownix FX photos, Fownix logo (text tile), all 4 stats (Todo), phone/address/hours (Todo in footer; CTA hides phone until set), «برای اولین بار در استان البرز» claim on desilting machine (unconfirmed), «اتو سرویس مجهز · کرج» hero eyebrow, WhyUs copy (generic, from brand data), FAQ teaser answers.
-  - Home has no desktop (≥1024px) visual check yet beyond Lighthouse — please eyeball on localhost at 1280px.
+  
+- [x] Stage 03b review fixes (blocks A to I). What changed: traced logo, white English brand logos, uniform car photos with dealer plates, glass design v2, lean home, Embla carousels, new menu sheet, dash-free copy (+ lint), location Fardis. Lighthouse mobile: Perf 94, A11y 100, BP 100, SEO 100.
+  - **Menu bug root cause**: fixed-position panel inside a header with backdrop-filter was clipped to the header height (see D27). Verified in the production build at 375px: opens, Esc, backdrop, link tap and swipe-to-close all work.
+  - **Needs AI enhancement** (backgrounds are the originals; background removal was blocked, D28): dongfeng-aeolus-ax7 (van and blue car beside), exeed-txl (bank storefront), chery-tiggo-8-pro (garage, painted floor text), jac-j7 (van behind), haval-h6 (night, low light), fownix-fx (parking lot). Best ones: geely-monjaro, baic-x55.
+  - Logos: Fownix is a text wordmark (official file missing); JAC emblem is stacked (tall) because that is its lockup.
+  - Hero uses the Monjaro photo (radial mask) until scene G1 exists.
 
 ## Next step
-**Run Stage 03b first (effort: High):** `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-03b-fixes.md exactly.`
+Run Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-04-inner-pages.md exactly.`
 Then Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-04-inner-pages.md exactly.`
 
 ## Open questions (for Sajjad / client)
@@ -28,7 +33,7 @@ Then Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then exe
 2. Client data list: docs/05-client-data-needed.md.
 3. Domain name (needed for canonical/sitemap before final build).
 4. Credit line in footer («طراحی و توسعه: …»)? Default: none.
-5. **Missing files** (drop manually): `web/src/assets/brands/fownix.svg|png` (then import in `src/data/brands.ts`), `assets-source/cars/jac-j7.jpg`, `assets-source/cars/fownix-fx.jpg` (then `node scripts/process-assets.mjs` from `web/`). Exeed logo is low-res (538px).
+5. **Missing files** (drop manually): `web/src/assets/brands/fownix.svg` (single-color, then import it in `src/data/brands.ts`). Car photos are all present now.
 6. Confirm what «Fownix FX» is (which car) so a correct photo can be chosen.
 
 ## Feedback from Sajjad

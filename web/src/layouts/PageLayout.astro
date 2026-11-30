@@ -2,7 +2,6 @@
 import BaseLayout from './BaseLayout.astro';
 import Container from '../components/Container.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import Stripes from '../components/Stripes.astro';
 import { breadcrumbSchema } from '../lib/schema';
 interface Props {
   title: string;          // H1
@@ -18,12 +17,11 @@ const trail = [{ label: 'خانه', href: '/' }, ...crumbs, { label: title, href
 const origin = (Astro.site ?? new URL('https://alborz-khodro.example')).origin;
 ---
 <BaseLayout title={seoTitle ?? title} description={description} image={image} jsonLd={[breadcrumbSchema(origin, trail), ...jsonLd]}>
-  <section class="relative overflow-hidden bg-navy-900 py-12 md:py-16">
-    <Stripes class="absolute inset-y-0 start-0 h-full w-24 opacity-30 md:w-48" count={2} />
-    <Container class="relative">
-      <Breadcrumbs items={trail} class="mb-4" />
-      <h1 class="max-w-4xl text-[length:var(--text-h1)] font-extrabold" style="font-weight:800">{title}</h1>
-      {intro && <p class="mt-4 max-w-2xl text-steel-300">{intro}</p>}
+  <section class="relative pb-4 pt-10 md:pt-16">
+    <Container class="hero-in">
+      <Breadcrumbs items={trail} class="mb-5" />
+      <h1 class="max-w-4xl text-[length:var(--text-h1)]">{title}</h1>
+      {intro && <p class="mt-4 max-w-2xl text-lg text-steel-300">{intro}</p>}
     </Container>
   </section>
   <slot />

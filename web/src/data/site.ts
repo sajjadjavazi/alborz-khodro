@@ -7,8 +7,8 @@ export const site = {
   name: 'البرز خودرو',
   nameEn: 'ALBORZ AUTO',
   tagline: 'تعمیرگاه تخصصی خودروهای چینی',
-  description: 'تعمیرگاه تخصصی خودروهای چینی در کرج و استان البرز؛ مجهز به دستگاه‌های پیشرفته و مدرن عیب‌یابی و سرویس.',
-  locality: 'کرج',
+  description: 'تعمیرگاه تخصصی خودروهای چینی در فردیس، استان البرز؛ مجهز به دستگاه‌های پیشرفته و مدرن عیب‌یابی و سرویس.',
+  locality: 'فردیس',
   region: 'استان البرز',
   phone: TODO as Todo<string>,        // TODO_CLIENT: e.g. '026XXXXXXXX'
   mobile: TODO as Todo<string>,       // TODO_CLIENT

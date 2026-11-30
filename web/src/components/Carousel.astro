@@ -1,0 +1,49 @@
+---
+import Icon from './icons/Icon.astro';
+// Embla carousel (RTL, loop, drag/swipe, no scrollbar). Slides: wrap each child in <div class="embla__slide ...">.
+// autoScroll: continuous marquee-style scrolling (logos); pauses on hover, resumes after drag; off for reduced motion.
+interface Props { label: string; autoScroll?: boolean; speed?: number; arrows?: boolean; class?: string; viewportClass?: string }
+const { label, autoScroll = false, speed = 0.7, arrows = false, class: className = '', viewportClass = '' } = Astro.props;
+---
+<div class={className} data-carousel data-autoscroll={autoScroll ? '1' : undefined} data-speed={speed}>
+  <div class:list={['embla__viewport', viewportClass]} tabindex="0" role="region" aria-roledescription="carousel" aria-label={label}>
+    <div class="embla__container"><slot /></div>
+  </div>
+  {arrows && (
+    <div class="mt-5 hidden justify-end gap-2 md:flex">
+      <button type="button" data-prev class="glass glass-strong press grid size-12 place-items-center rounded-full" aria-label="قبلی"><Icon name="arrow-left" size={20} flip /></button>
+      <button type="button" data-next class="glass glass-strong press grid size-12 place-items-center rounded-full" aria-label="بعدی"><Icon name="arrow-left" size={20} /></button>
+    </div>
+  )}
+</div>
+
+<script>
+  import EmblaCarousel from 'embla-carousel';
+  import AutoScroll from 'embla-carousel-auto-scroll';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const viewport = root.querySelector<HTMLElement>('.embla__viewport');
+    if (!viewport) return;
+    const auto = root.hasAttribute('data-autoscroll');
+    const plugins = auto
+      ? [AutoScroll({ speed: Number(root.dataset.speed) || 0.7, startDelay: 0, stopOnInteraction: false, stopOnMouseEnter: true, stopOnFocusIn: true, playOnInit: !reduce })]
+      : [];
+    const embla = EmblaCarousel(viewport, { loop: true, direction: 'rtl', align: 'start', dragFree: auto, containScroll: false }, plugins);
+    root.querySelector('[data-prev]')?.addEventListener('click', () => embla.scrollPrev());
+    root.querySelector('[data-next]')?.addEventListener('click', () => embla.scrollNext());
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); embla.scrollNext(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); embla.scrollPrev(); }
+    });
+    // save work offscreen
+    if (auto && !reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([en]) => {
+        const as = embla.plugins().autoScroll;
+        if (!as) return;
+        if (en.isIntersecting) as.play(); else as.stop();
+      });
+      io.observe(root);
+    }
+  });
+</script>

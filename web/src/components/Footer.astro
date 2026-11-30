@@ -1,7 +1,6 @@
 ---
 import Container from './Container.astro';
 import Logo from './Logo.astro';
-import Todo from './Todo.astro';
 import Icon from './icons/Icon.astro';
 import { site } from '../data/site';
 import { isTodo } from '../data/types';
@@ -9,38 +8,41 @@ import { footerLinks } from '../data/nav';
 import { services } from '../data/services';
 import { telHref, phoneDisplay } from '../lib/contact';
 import { faNum } from '../lib/faNum';
+// Fields still TODO_CLIENT are hidden here (no placeholder boxes outside inner pages).
 const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Date());
 const tel = telHref(); const shown = phoneDisplay();
-const hours = site.hours;
+const hours = isTodo(site.hours) ? null : site.hours;
 ---
-<footer class="border-t border-white/10 bg-navy-950 pb-24 pt-14 md:pb-10" id="footer">
-  <Container class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-    <div>
-      <Logo variant="full" />
-      <p class="mt-4 text-sm text-steel-300">{site.tagline} در {site.locality}، {site.region}.</p>
+<footer class="relative pb-28 pt-6 md:pb-10" id="footer">
+  <Container>
+    <div class="glass rounded-xl p-6 md:p-10">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <Logo variant="full" />
+          <p class="mt-4 text-sm text-steel-300">{site.tagline} در {site.locality}، {site.region}.</p>
+        </div>
+        <nav aria-label="دسترسی سریع">
+          <h2 class="mb-3 text-base">دسترسی سریع</h2>
+          <ul class="grid text-sm text-steel-300">{footerLinks.map((l) => <li><a href={l.href} class="inline-flex min-h-11 items-center hover:text-white">{l.label}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="خدمات">
+          <h2 class="mb-3 text-base">خدمات</h2>
+          <ul class="grid text-sm text-steel-300">{services.map((s) => <li><a href="/services/" class="inline-flex min-h-11 items-center hover:text-white">{s.title}</a></li>)}</ul>
+        </nav>
+        <address class="not-italic">
+          <h2 class="mb-3 text-base">تماس با ما</h2>
+          <ul class="grid gap-3 text-sm text-steel-300">
+            <li class="flex gap-2"><Icon name="map-pin" size={18} class="mt-1 shrink-0 text-red-400" /><span>{isTodo(site.address) ? `${site.locality}، ${site.region}` : site.address}</span></li>
+            {tel && <li class="flex gap-2"><Icon name="phone" size={18} class="mt-1 shrink-0 text-red-400" /><a href={tel} class="hover:text-white" dir="ltr">{shown}</a></li>}
+            {hours && <li class="flex gap-2"><Icon name="clock" size={18} class="mt-1 shrink-0 text-red-400" /><span>{hours.map((h) => `${h.days}: ${faNum(h.open)} تا ${faNum(h.close)}`).join('، ')}</span></li>}
+            <li><a href="/contact/#form" class="inline-flex min-h-11 items-center font-bold text-white hover:text-red-400">درخواست مشاوره</a></li>
+          </ul>
+        </address>
+      </div>
+      <div class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-steel-300 sm:flex-row sm:justify-between">
+        <p>© {year} {site.name}. همهٔ حقوق محفوظ است.</p>
+        <p dir="ltr" lang="en" class="tracking-[0.3em]">{site.nameEn}</p>
+      </div>
     </div>
-    <nav aria-label="پیوندهای سریع">
-      <h2 class="mb-3 font-bold">دسترسی سریع</h2>
-      <ul class="grid gap-1 text-sm text-steel-300">{footerLinks.map((l) => <li><a href={l.href} class="inline-flex min-h-11 items-center hover:text-white">{l.label}</a></li>)}</ul>
-    </nav>
-    <nav aria-label="خدمات">
-      <h2 class="mb-3 font-bold">خدمات</h2>
-      <ul class="grid gap-1 text-sm text-steel-300">{services.map((s) => <li><a href="/services/" class="inline-flex min-h-11 items-center hover:text-white">{s.title}</a></li>)}</ul>
-    </nav>
-    <address class="not-italic">
-      <h2 class="mb-3 font-bold">تماس با ما</h2>
-      <ul class="grid gap-3 text-sm text-steel-300">
-        <li class="flex gap-2"><Icon name="phone" size={18} class="mt-1 shrink-0 text-red-500" />
-          {tel ? <a href={tel} class="hover:text-white" dir="ltr">{shown}</a> : <Todo label="شماره تماس">—</Todo>}</li>
-        <li class="flex gap-2"><Icon name="map-pin" size={18} class="mt-1 shrink-0 text-red-500" />
-          {isTodo(site.address) ? <Todo label="نشانی">{site.locality}، {site.region}</Todo> : <span>{site.address}</span>}</li>
-        <li class="flex gap-2"><Icon name="clock" size={18} class="mt-1 shrink-0 text-red-500" />
-          {isTodo(hours) ? <Todo label="ساعت کاری">—</Todo> : <span>{hours.map((h) => `${h.days}: ${faNum(h.open)}–${faNum(h.close)}`).join(' | ')}</span>}</li>
-      </ul>
-    </address>
-  </Container>
-  <Container class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-steel-300 sm:flex-row sm:justify-between">
-    <p>© {year} {site.name}. همهٔ حقوق محفوظ است.</p>
-    <p dir="ltr" lang="en" class="tracking-[0.3em]">{site.nameEn}</p>
   </Container>
 </footer>

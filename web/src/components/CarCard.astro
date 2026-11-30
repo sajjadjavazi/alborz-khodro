@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { Brand, Model } from '../data/brands';
+import BrandLogo from './BrandLogo.astro';
+import ImageSlot from './ImageSlot.astro';
+import Logo from './Logo.astro';
+// Glass car card: photo (3:2) with the Alborz Khodro watermark mark in the top-left corner (CSS overlay),
+// white brand logo, big Latin model name + Persian name.
+interface Props { brand: Brand; model?: Model; href?: string; class?: string }
+const { brand, model = brand.models[0], href, class: className = '' } = Astro.props;
+const Tag = href ? 'a' : 'article';
+---
+<Tag href={href} class:list={['glass glass-hover press group block overflow-hidden rounded-xl', className]}>
+  <div class="relative aspect-[3/2] overflow-hidden bg-navy-950">
+    {model?.image
+      ? <Image src={model.image} alt={`${brand.nameFa} ${model.nameFa}`} widths={[480, 800]} sizes="(min-width:1024px) 25vw, (min-width:640px) 45vw, 82vw" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" draggable="false" />
+      : <ImageSlot label={`عکس ${brand.nameFa} ${model?.nameFa ?? ''}`} ratio="3/2" class="h-full w-full" />}
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+    <span class="pointer-events-none absolute left-3 top-3 h-7 text-white opacity-80" aria-hidden="true"><Logo variant="mark" mono class="h-full" /></span>
+  </div>
+  <div class="grid gap-3 p-4 md:p-5">
+    <BrandLogo brand={brand} height={28} class="justify-self-start" />
+    {model && (
+      <p class="leading-tight">
+        <span dir="ltr" lang="en" class="block text-right text-2xl font-extrabold" style="font-weight:800">{model.nameEn}</span>
+        <span class="text-sm text-steel-300">{brand.nameFa} {model.nameFa}</span>
+      </p>
+    )}
+  </div>
+</Tag>

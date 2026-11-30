@@ -27,3 +27,6 @@
 | D24 | 2026-11-30 | Embla carousels (embla-carousel + auto-scroll) replace CSS marquee/scroll-snap. Mapped from 03b "D13" | Touch swipe + no scrollbar |
 | D25 | 2026-11-30 | No dashes as separators in user-facing copy; enforced by `npm run lint:copy` in prebuild. Mapped from 03b "D14" | Sajjad copy rule |
 | D26 | 2026-11-30 | Location is Fardis (فردیس), Alborz; "first" claims scoped to استان البرز. Mapped from 03b "D15" | Client fact |
+| D27 | 2026-11-30 | Mobile menu root cause: the menu panel (position:fixed; inset:0) lived INSIDE the header, whose backdrop-filter makes the header the containing block for fixed descendants, so the panel was clipped to the 64px header. Fix: sheet rendered at body level (MenuSheet.astro), toggle button stays in header | Reproduced at 375px (menu rect height 64) |
+| D28 | 2026-11-30 | Background removal (@imgly/background-removal-node) not installed: the install command was blocked by the session's permission classifier. Car photos keep original backgrounds with uniform crop, grade and plates. Hero uses the Monjaro photo with a radial mask instead of a cutout | Needs Sajjad's OK to retry |
+| D29 | 2026-11-30 | Logo mark is a trace of a JPEG photo (slightly wobbly edges); replace with client's vector when available | Source quality |

@@ -26,7 +26,7 @@ export const equipment: Equipment[] = [
   },
   {
     slug: 'engine-desludge', title: 'دستگاه رسوب‌زدای کانال روغن موتور', titleEn: 'Engine Oil Desludge',
-    short: 'شستشوی رسوب و لجن داخل موتور — برای اولین بار در استان البرز.', // TODO_CLIENT: confirm "first in Alborz" + exact machine name
+    short: 'شستشوی رسوب و لجن داخل موتور، برای اولین بار در استان البرز.', // TODO_CLIENT: confirm "first in Alborz" + exact machine name
     problem: 'با گذشت زمان، رسوب و لجن در کانال‌های روغن موتور جمع می‌شود و می‌تواند عملکرد موتور را کاهش دهد.',
     howItWorks: 'دستگاه به سیستم روغن موتور متصل می‌شود و رسوبات داخلی را می‌شوید.',
     benefits: ['شستشوی رسوب و لجن داخل موتور', 'روغن‌کاری بهتر', 'عملکرد روان‌تر موتور'], // TODO_CLIENT: exact benefits
@@ -36,7 +36,7 @@ export const equipment: Equipment[] = [
       { q: 'چقدر زمان می‌برد؟', a: lorem.short }, // TODO_CLIENT
     ],
     featured: false, scene: 'G3',
-    seo: { title: 'رسوب‌زدای موتور خودرو', description: 'شستشوی رسوب و لجن کانال روغن موتور با دستگاه تخصصی در البرز خودرو کرج.' },
+    seo: { title: 'رسوب‌زدای موتور خودرو', description: 'شستشوی رسوب و لجن کانال روغن موتور با دستگاه تخصصی در البرز خودرو در فردیس.' },
   },
   {
     slug: 'catalyst-cleaner', title: 'دستگاه کاتالیزشور', titleEn: 'Catalyst Cleaner',
@@ -47,7 +47,7 @@ export const equipment: Equipment[] = [
     steps: ['عیب‌یابی و تأیید گرفتگی', 'اتصال به دستگاه', 'تمیزکاری', 'تست نهایی'],
     faq: [{ q: 'آیا کاتالیزور باید باز شود؟', a: lorem.short }], // TODO_CLIENT
     featured: false, scene: 'G4',
-    seo: { title: 'تمیزکاری کاتالیزور خودرو', description: 'تمیزکاری تخصصی کاتالیزور با دستگاه کاتالیزشور در البرز خودرو کرج.' },
+    seo: { title: 'تمیزکاری کاتالیزور خودرو', description: 'تمیزکاری تخصصی کاتالیزور با دستگاه کاتالیزشور در البرز خودرو در فردیس.' },
   },
   {
     slug: 'radiator-cleaner', title: 'دستگاه رادیاتورشور', titleEn: 'Radiator Cleaner',

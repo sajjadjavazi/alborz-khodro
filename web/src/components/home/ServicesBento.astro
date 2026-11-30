@@ -1,19 +1,16 @@
 ---
 import Section from '../Section.astro';
-import Icon from '../icons/Icon.astro';
+import ServiceCard from '../ServiceCard.astro';
 import Button from '../Button.astro';
+import Icon from '../icons/Icon.astro';
 import { services } from '../../data/services';
-const wide = new Set([0, 6]); // cards spanning 2 columns on lg
 ---
-<Section tone="mist" id="services" eyebrow="خدمات" heading="هر آنچه خودروی چینی شما نیاز دارد" intro="از سرویس دوره‌ای تا عیب‌یابی تخصصی، همه در یک تعمیرگاه.">
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    {services.map((s, i) => (
-      <a href="/services/" class:list={['group clip-cut relative flex flex-col gap-3 p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgba(13,12,43,.45)]', wide.has(i) && 'lg:col-span-2', i === 0 ? 'bg-navy-800 text-white' : 'bg-white ring-1 ring-ink/10']}>
-        <span class:list={['grid size-12 place-items-center', i === 0 ? 'bg-red-600 text-white' : 'bg-navy-900 text-white group-hover:bg-red-600']}><Icon name={s.icon} size={26} /></span>
-        <h3 class="text-[length:var(--text-h3)] font-bold">{s.title}</h3>
-        <p class:list={['text-sm', i === 0 ? 'text-steel-300' : 'text-ink/70']}>{s.short}</p>
-      </a>
-    ))}
+<Section id="services" eyebrow="خدمات" heading="هر آنچه خودروی چینی شما نیاز دارد">
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+    {services.map((s) => <ServiceCard service={s} class="reveal" />)}
+    <a href="/services/" class="glass glass-hover press flex flex-col items-start justify-between gap-3 rounded-lg border-dashed p-4 md:p-5">
+      <span class="grid size-12 place-items-center rounded-md bg-white/10"><Icon name="arrow-left" size={24} /></span>
+      <span class="font-bold leading-snug">همهٔ خدمات</span>
+    </a>
   </div>
-  <div class="mt-8"><Button href="/services/" variant="primary">مشاهدهٔ همهٔ خدمات <Icon name="arrow-left" size={18} /></Button></div>
 </Section>

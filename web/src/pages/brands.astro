@@ -1,9 +1,9 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Section from '../components/Section.astro';
-import BrandCard from '../components/BrandCard.astro';
+import CarCard from '../components/CarCard.astro';
 import { brands } from '../data/brands';
 ---
-<PageLayout title="برندهای تحت پوشش" seoTitle="برندهای خودروی چینی تحت پوشش" description="تعمیر تخصصی خودروهای چری، جیلی، جک، هاوال، اکسید، دانگ‌فنگ، فونیکس و بایک در البرز خودرو کرج." intro="تعمیرگاه تخصصی خودروهای چینی موجود در ایران.">
-  <Section tone="deep"><div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{brands.map((b) => <BrandCard brand={b} />)}</div></Section>
+<PageLayout title="برندهای تحت پوشش" seoTitle="برندهای خودروی چینی تحت پوشش" description="تعمیر تخصصی خودروهای چری، جیلی، جک، هاوال، اکسید، دانگ‌فنگ، فونیکس و بایک در البرز خودرو در فردیس." intro="تعمیرگاه تخصصی خودروهای چینی موجود در ایران.">
+  <Section><div class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">{brands.map((b) => <CarCard brand={b} />)}</div></Section>
 </PageLayout>

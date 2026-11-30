@@ -1,0 +1,86 @@
+---
+// Glass side sheet (slides in from the right in RTL). Rendered at <body> level, NOT inside <header>:
+// the header's backdrop-filter makes it the containing block for position:fixed descendants (root cause of the
+// Stage 03 bug where the menu was confined to the 64px header).
+import { mainNav } from '../data/nav';
+import Icon from './icons/Icon.astro';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { telHref, phoneDisplay } from '../lib/contact';
+const path = Astro.url.pathname;
+const tel = telHref(); const shown = phoneDisplay();
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<div id="menu-root" class="menu-root" aria-hidden="true">
+  <div class="menu-backdrop" data-menu-close></div>
+  <aside class="menu-sheet glass glass-strong" role="dialog" aria-modal="true" aria-label="منوی اصلی" inert>
+    <div class="flex items-center justify-between px-5 py-4">
+      <a href="/" aria-label="البرز خودرو، صفحه اصلی" class="block h-10"><Logo variant="mark" class="h-10" /></a>
+      <button type="button" data-menu-close class="press glass grid size-11 place-items-center rounded-full" aria-label="بستن منو"><Icon name="close" size={22} /></button>
+    </div>
+    <nav aria-label="منوی موبایل" class="flex-1 overflow-y-auto px-4 py-2">
+      <ul class="grid gap-1.5">
+        {mainNav.map((n) => (
+          <li>
+            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} class:list={['press flex min-h-14 items-center gap-3 rounded-md px-4 text-xl font-bold transition-colors', isActive(n.href) ? 'bg-red-600/90 text-white shadow-[var(--shadow-glow-red)]' : 'text-white hover:bg-white/10']}>
+              <span class:list={['size-2 rounded-full', isActive(n.href) ? 'bg-white' : 'bg-white/25']}></span>{n.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="grid gap-3 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <Button href="/contact/#form" size="lg">درخواست مشاوره</Button>
+      {tel && <Button href={tel} variant="secondary" size="lg"><Icon name="phone" size={20} /> <span dir="ltr">{shown}</span></Button>}
+    </div>
+  </aside>
+</div>
+
+<style>
+  .menu-root { position: fixed; inset: 0; z-index: 80; visibility: hidden; pointer-events: none; transition: visibility 0s linear 0.35s; }
+  .menu-backdrop { position: absolute; inset: 0; background: rgb(5 6 24 / 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.35s var(--ease-soft); }
+  .menu-sheet { position: absolute; inset-block: 0; inset-inline-start: 0; display: flex; flex-direction: column; width: min(88vw, 380px); border-radius: var(--radius-xl) 0 0 var(--radius-xl); transform: translateX(105%); transition: transform 0.35s var(--ease-soft); will-change: transform; }
+  :global(html[data-menu='open']) .menu-root { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  :global(html[data-menu='open']) .menu-backdrop { opacity: 1; }
+  :global(html[data-menu='open']) .menu-sheet { transform: none; }
+  .menu-sheet.dragging { transition: none; }
+</style>
+
+<script>
+  const html = document.documentElement;
+  const root = document.getElementById('menu-root');
+  const sheet = root?.querySelector<HTMLElement>('.menu-sheet');
+  const toggle = document.getElementById('menu-toggle') as HTMLButtonElement | null;
+  if (root && sheet && toggle) {
+    let lastFocus: HTMLElement | null = null;
+    const focusables = () => Array.from(sheet.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+    const setOpen = (open: boolean) => {
+      if (open) { lastFocus = document.activeElement as HTMLElement; html.dataset.menu = 'open'; html.style.overflow = 'hidden'; }
+      else { delete html.dataset.menu; html.style.overflow = ''; sheet.style.transform = ''; }
+      toggle.setAttribute('aria-expanded', String(open));
+      root.setAttribute('aria-hidden', String(!open));
+      sheet.toggleAttribute('inert', !open);
+      if (open) requestAnimationFrame(() => focusables()[1]?.focus());
+      else (lastFocus ?? toggle).focus();
+    };
+    toggle.addEventListener('click', () => setOpen(html.dataset.menu !== 'open'));
+    root.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+    sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (html.dataset.menu !== 'open') return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const els = focusables(); if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    // swipe toward the screen edge (to the right in RTL) closes the sheet
+    let sx = 0, dx = 0, drag = false;
+    sheet.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; dx = 0; drag = true; sheet.classList.add('dragging'); }, { passive: true });
+    sheet.addEventListener('touchmove', (e) => { if (!drag) return; dx = Math.max(0, e.touches[0].clientX - sx); sheet.style.transform = `translateX(${dx}px)`; }, { passive: true });
+    const end = () => { if (!drag) return; drag = false; sheet.classList.remove('dragging'); if (dx > 80) setOpen(false); else sheet.style.transform = ''; };
+    sheet.addEventListener('touchend', end); sheet.addEventListener('touchcancel', end);
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => { if (m.matches && html.dataset.menu === 'open') setOpen(false); });
+  }
+</script>

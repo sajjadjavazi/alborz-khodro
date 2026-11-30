@@ -1,29 +1,16 @@
 ---
-import { Image } from 'astro:assets';
 import Section from '../Section.astro';
-import BrandLogo from '../BrandLogo.astro';
-import ImageSlot from '../ImageSlot.astro';
+import Carousel from '../Carousel.astro';
+import CarCard from '../CarCard.astro';
 import { brands } from '../../data/brands';
 const items = brands.flatMap((b) => b.models.map((m) => ({ brand: b, model: m })));
 ---
-<Section tone="navy" id="models" eyebrow="مدل‌های تحت پوشش" heading="خودروی شما را می‌شناسیم" intro="از SUV های پرطرفدار تا سدان؛ نمونه‌ای از مدل‌هایی که در البرز خودرو سرویس می‌شوند. فهرست کامل را از ما بپرسید.">
-  <div class="snap-row" tabindex="0" role="region" aria-label="مدل‌های خودرو؛ با کشیدن یا کلیدهای جهت‌دار حرکت کنید">
+<Section id="models" eyebrow="مدل‌های تحت پوشش" heading="خودروی شما را می‌شناسیم" intro="نمونه‌ای از مدل‌هایی که در البرز خودرو سرویس می‌شوند. فهرست کامل را از ما بپرسید.">
+  <Carousel label="مدل‌های خودرو" arrows>
     {items.map(({ brand, model }) => (
-      <a href="/brands/" class="group clip-cut block w-[78vw] max-w-80 bg-navy-800 ring-1 ring-white/10 transition duration-300 hover:shadow-[0_0_40px_-8px_rgba(227,18,30,.6)] sm:w-72">
-        <div class="relative aspect-[4/3] overflow-hidden bg-navy-950">
-          {model.image
-            ? <Image src={model.image} alt={`${brand.nameFa} ${model.nameFa}`} widths={[480, 800]} sizes="320px" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
-            : <ImageSlot label={`عکس ${brand.nameFa} ${model.nameFa}`} ratio="4/3" class="h-full w-full" />}
-          <div class="absolute inset-0 bg-gradient-to-t from-navy-800 via-transparent to-transparent"></div>
-        </div>
-        <div class="grid gap-2 p-4">
-          <BrandLogo brand={brand} height={26} class="self-start" />
-          <p class="leading-tight">
-            <span dir="ltr" lang="en" class="block text-start text-2xl font-extrabold" style="font-weight:800">{model.nameEn}</span>
-            <span class="text-sm text-steel-300">{brand.nameFa} {model.nameFa}</span>
-          </p>
-        </div>
-      </a>
+      <div class="embla__slide basis-[82%] ps-4 sm:basis-[48%] lg:basis-[32%]">
+        <CarCard brand={brand} model={model} href="/brands/" />
+      </div>
     ))}
-  </div>
+  </Carousel>
 </Section>

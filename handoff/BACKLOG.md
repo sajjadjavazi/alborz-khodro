@@ -1,6 +1,6 @@
 # BACKLOG — ideas & future work (not in current scope)
 ## After client data arrives
-- Replace reconstructed SVG logo with client vector.
+- Get the official logo vector from the client (current mark is traced from a photo).
 - Swap any car-brand logo that is low quality / placeholder (see web/src/assets/brands/SOURCES.md).
 - Real photography (ask for a 1-hour photo session after opening — huge impact on trust & conversion).
 - Fill all TODO_CLIENT (see docs/05-client-data-needed.md).
@@ -37,3 +37,9 @@ Lovable (Claude plugin) evaluated 2026-11-30: not used for v1 (React SPA, Lovabl
 - og-default.png is Latin-only (system fonts); regenerate with Persian text + Estedad in Stage 06.
 - `npx astro check` not installed (needs @astrojs/check + typescript) — consider adding in Stage 06.
 - ContactForm component → Stage 05.
+
+## Added in Stage 03b
+- Retry car background removal (needs permission to install @imgly/background-removal-node), then hero cutout + uniform floor shadow.
+- Official Fownix logo and a better Exeed/BAIC/JAC emblem set if the client has files.
+- Replace generated-scene ImageSlots (G1 to G8) when images exist.
+- Plate cover uses an affine approximation; re-check if photos are swapped.

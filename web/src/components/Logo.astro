@@ -1,11 +1,11 @@
 ---
 // Mark traced from the client's logo photo (scripts/vectorize-logo.mjs). Replace with client's official vector when available.
 import markSvg from '../assets/brand/logo-mark.svg?raw';
-interface Props { variant?: 'full' | 'mark' | 'mono'; size?: 'sm' | 'md'; class?: string }
-const { variant = 'full', size = 'md', class: className = '' } = Astro.props;
+interface Props { variant?: 'full' | 'mark' | 'mono'; size?: 'sm' | 'md'; mono?: boolean; class?: string }
+const { variant = 'full', size = 'md', mono = false, class: className = '' } = Astro.props;
 const viewBox = markSvg.match(/viewBox="([^"]*)"/)![1];
 const d = markSvg.match(/ d="([^"]*)"/)![1];
-const fill = variant === 'mono' ? 'currentColor' : '#E3121E';
+const fill = variant === 'mono' || mono ? 'currentColor' : '#E3121E';
 const sm = size === 'sm';
 ---
 <span class:list={['inline-flex flex-col items-center leading-none', className]} role="img" aria-label="البرز خودرو ALBORZ AUTO">

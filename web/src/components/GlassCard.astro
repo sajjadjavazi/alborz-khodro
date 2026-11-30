@@ -1,0 +1,6 @@
+---
+interface Props { href?: string; class?: string; strong?: boolean; as?: string; [attr: string]: unknown }
+const { href, class: className = '', strong = false, as, ...rest } = Astro.props;
+const Tag = (as ?? (href ? 'a' : 'div')) as any;
+---
+<Tag href={href} class:list={['glass rounded-lg', strong && 'glass-strong', href && 'glass-hover press block', className]} {...rest}><slot /></Tag>

@@ -6,11 +6,11 @@ interface Stat { value: TodoT<string | number>; label: string }
 interface Props { items: Stat[]; class?: string }
 const { items, class: className = '' } = Astro.props;
 ---
-<dl class:list={['grid grid-cols-2 gap-4 lg:grid-cols-4', className]}>
+<dl class:list={['grid grid-cols-2 gap-3 lg:grid-cols-4', className]}>
   {items.map((s) => (
-    <div class="bg-navy-800 p-5 text-center ring-1 ring-white/10 clip-cut">
-      <dt class="order-2 mt-1 text-sm text-steel-300">{s.label}</dt>
-      <dd class="text-4xl font-extrabold text-white" style="font-weight:800">{isTodo(s.value) ? <Todo>{faNum('۰۰')}</Todo> : faNum(s.value)}</dd>
+    <div class="glass rounded-lg p-5 text-center">
+      <dd class="text-4xl font-extrabold" style="font-weight:800">{isTodo(s.value) ? <Todo>{faNum('۰۰')}</Todo> : faNum(s.value)}</dd>
+      <dt class="mt-1 text-sm text-steel-300">{s.label}</dt>
     </div>
   ))}
 </dl>

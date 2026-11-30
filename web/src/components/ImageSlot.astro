@@ -3,8 +3,8 @@ import Icon from './icons/Icon.astro';
 interface Props { label?: string; ratio?: string; class?: string; icon?: string }
 const { label = 'عکس', ratio = '16/9', class: className = '', icon = 'car' } = Astro.props;
 ---
-<div class:list={['relative grid place-items-center overflow-hidden bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 text-steel-300 ring-1 ring-white/10', className]} style={`aspect-ratio:${ratio}`} role="img" aria-label={label}>
-  <div class="absolute inset-0 opacity-40" style="background:radial-gradient(60% 60% at 70% 30%, rgba(227,18,30,.35), transparent 70%)"></div>
+<div class:list={['relative grid place-items-center overflow-hidden bg-gradient-to-br from-navy-800/80 via-navy-900/80 to-navy-950 text-steel-300', className]} style={`aspect-ratio:${ratio}`} role="img" aria-label={label}>
+  <div class="absolute inset-0 opacity-50" style="background:radial-gradient(60% 60% at 70% 30%, rgba(227,18,30,.3), transparent 70%)"></div>
   <div class="relative flex flex-col items-center gap-2 px-4 text-center">
     <Icon name={icon} size={40} class="text-white/40" />
     <span class="text-sm">{label}</span>
