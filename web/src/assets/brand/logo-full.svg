@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 470" role="img" aria-label="البرز خودرو — ALBORZ AUTO">
+  <!-- Placeholder reconstruction. Text uses system fonts when loaded as an image; the site uses Logo.astro (live text). -->
+  <g fill="#E3121E" transform="translate(-210 0)">
+    <path d="M218 272 432 6h88l76 140-96-28-83 8L300 272z"/>
+    <path d="M356 272c24-57 114-82 184-72 60 8 100 35 115 74l-55-12c-20-27-60-34-100-32-60 5-100 20-144 42z"/>
+    <path d="M380 190c50-40 140-55 200-30 60 20 105 55 116 102-26-37-66-62-121-72-55-12-135-20-195 0z"/>
+  </g>
+  <text x="247.5" y="378" text-anchor="middle" fill="#FFFFFF" font-family="Readex Pro, Estedad, Vazirmatn, Tahoma, sans-serif" font-size="92" font-weight="800">البرز خودرو</text>
+  <text x="247.5" y="446" text-anchor="middle" fill="#FFFFFF" font-family="Readex Pro, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="14" textLength="470" lengthAdjust="spacing">ALBORZ AUTO</text>
+</svg>

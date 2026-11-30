@@ -1,0 +1,46 @@
+---
+// DEV-ONLY specimen (stripped from the production build by astro.config.mjs).
+import '../../styles/global.css';
+const fonts = [
+  { name: 'Readex Pro', css: '"Readex Pro", Tahoma, sans-serif' },
+  { name: 'Estedad', css: '"Estedad", Tahoma, sans-serif' },
+];
+const weights = [400, 600, 800];
+const tones = [
+  { cls: 'bg-navy-800 text-white', label: 'navy' },
+  { cls: 'bg-mist text-ink', label: 'light' },
+];
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Font specimen (dev)</title>
+  </head>
+  <body class="p-4 space-y-6">
+    <h1 class="text-2xl font-bold" dir="ltr">Font specimen — dev only</h1>
+    <div class="grid gap-6 lg:grid-cols-2">
+      {fonts.map((f) => (
+        <div>
+          <h2 dir="ltr" class="mb-2 font-bold text-steel-300">{f.name}</h2>
+          {tones.map((t) => (
+            <section class={`${t.cls} mb-4 rounded-card p-5`} style={`font-family:${f.css}`}>
+              <p dir="ltr" class="text-xs opacity-60">{f.name} · {t.label}</p>
+              <h3 class="text-4xl" style="font-weight:800">تعمیرگاه تخصصی خودروهای چینی</h3>
+              <p>البرز خودرو با تجهیزات مدرن، خدمات تخصصی تعمیر و سرویس خودروهای چینی را در کرج و استان البرز ارائه می‌کند. می‌کنیم، خودروهای، نیم‌فاصله.</p>
+              <p class="text-3xl">۰۱۲۳۴۵۶۷۸۹ — 0123456789</p>
+              <p>چری تیگو ۸ پرو (<span dir="ltr" lang="en">Chery Tiggo 8 Pro</span>)</p>
+              <p class="text-3xl">پ چ ژ گ ک ی ئ ؤ ة آ</p>
+              <p dir="ltr" class="text-xl tracking-[0.3em]">ALBORZ AUTO</p>
+              <ul class="mt-2 space-y-1 text-xl">
+                {weights.map((w) => <li style={`font-weight:${w}`}>{w} — تعمیرگاه تخصصی ماشین‌های چینی</li>)}
+              </ul>
+            </section>
+          ))}
+        </div>
+      ))}
+    </div>
+  </body>
+</html>

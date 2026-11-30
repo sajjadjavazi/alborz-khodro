@@ -1,0 +1,22 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { faNum } from '../lib/faNum';
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>البرز خودرو | تعمیرگاه تخصصی خودروهای چینی</title>
+  </head>
+  <body class="min-h-screen bg-navy-800 text-white grid place-items-center text-center p-6">
+    <main class="flex flex-col items-center gap-8">
+      <Logo class="scale-125" />
+      <h1 class="font-extrabold text-[length:var(--text-h1)]" style="font-weight:800">تعمیرگاه تخصصی خودروهای چینی</h1>
+      <p class="text-steel-300">مرحلهٔ {faNum(1)} — راه‌اندازی پروژه</p>
+      <span class="bg-red-600 px-6 py-2 font-bold" style="clip-path:var(--cut)">تماس بگیرید</span>
+    </main>
+  </body>
+</html>

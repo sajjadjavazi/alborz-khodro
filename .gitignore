@@ -1,0 +1,10 @@
+node_modules/
+web/dist/
+web/.astro/
+.env
+web/.env
+web/public/api/config.php
+release/
+private-data/
+*.log
+.DS_Store

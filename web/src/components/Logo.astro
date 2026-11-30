@@ -1,0 +1,22 @@
+---
+// Placeholder logo (reconstructed from the billboard) — replace with client's vector (see BACKLOG).
+interface Props {
+  variant?: 'full' | 'mark' | 'mono';
+  class?: string;
+}
+const { variant = 'full', class: className = '' } = Astro.props;
+const fill = variant === 'mono' ? 'currentColor' : '#E3121E';
+---
+<span class:list={['inline-flex flex-col items-center leading-none', className]} role="img" aria-label="البرز خودرو — ALBORZ AUTO">
+  <svg viewBox="210 0 495 280" fill={fill} aria-hidden="true" class={variant === 'mark' ? 'h-full w-auto' : 'h-14 w-auto'}>
+    <path d="M218 272 432 6h88l76 140-96-28-83 8L300 272z" />
+    <path d="M356 272c24-57 114-82 184-72 60 8 100 35 115 74l-55-12c-20-27-60-34-100-32-60 5-100 20-144 42z" />
+    <path d="M380 190c50-40 140-55 200-30 60 20 105 55 116 102-26-37-66-62-121-72-55-12-135-20-195 0z" />
+  </svg>
+  {variant !== 'mark' && (
+    <>
+      <span class="mt-2 text-2xl font-extrabold text-white" style="font-weight:800">البرز خودرو</span>
+      <span dir="ltr" lang="en" class="mt-1 text-[0.7rem] font-bold tracking-[0.3em] text-white">ALBORZ AUTO</span>
+    </>
+  )}
+</span>

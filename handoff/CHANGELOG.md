@@ -1,0 +1,18 @@
+# CHANGELOG
+## 2026-11-30 — Planning
+- Project docs (brief, brand data, spec, design system, architecture), stage prompts 01–06, handoff files.
+- GitHub private repo `sajjadjavazi/alborz-khodro` created (empty).
+
+## 2026-11-30 — Feedback round 1 (before Stage 01)
+- Official car-brand logos now required (01-brand-data, 02-spec, 03-design-system, 04-architecture, stages 02/03/04, D5 revised).
+- Fonts: free only; Peyda dropped; Readex Pro default, Estedad alternative (D4 revised, stage 01 updated).
+
+## 2026-11-30 — Feedback round 2
+- New docs/06-image-plan.md: real car photos per model (Wikimedia/official), AI-generated garage scenes G1–G8, folder `assets-source/`. Stages 02/03/04 updated.
+- Scene branding rules added (logo on walls/uniforms, clean mechanics).
+
+## 2026-11-30 — Stage 01 (setup)
+- git init (main) + .gitignore + origin; `web/` scaffolded (Astro 7, Tailwind v4, sitemap, sharp).
+- Color sampling script + logo reference crop; placeholder SVG logo (mark/full/favicon) + `Logo.astro`.
+- `global.css`: theme tokens, RTL base, focus ring, reduced-motion; self-hosted Estedad + Readex Pro.
+- `/dev/fonts/` specimen (dev-only), `faNum.ts`, `npm run todo`, temp `index.astro`.
