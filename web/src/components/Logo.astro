@@ -1,20 +1,15 @@
 ---
-// Placeholder logo (reconstructed from the billboard) — replace with client's vector (see BACKLOG).
-interface Props {
-  variant?: 'full' | 'mark' | 'mono';
-  size?: 'sm' | 'md';
-  class?: string;
-}
+// Mark traced from the client's logo photo (scripts/vectorize-logo.mjs). Replace with client's official vector when available.
+import markSvg from '../assets/brand/logo-mark.svg?raw';
+interface Props { variant?: 'full' | 'mark' | 'mono'; size?: 'sm' | 'md'; class?: string }
 const { variant = 'full', size = 'md', class: className = '' } = Astro.props;
+const viewBox = markSvg.match(/viewBox="([^"]*)"/)![1];
+const d = markSvg.match(/ d="([^"]*)"/)![1];
 const fill = variant === 'mono' ? 'currentColor' : '#E3121E';
 const sm = size === 'sm';
 ---
-<span class:list={['inline-flex flex-col items-center leading-none', className]} role="img" aria-label="البرز خودرو — ALBORZ AUTO">
-  <svg viewBox="210 0 495 280" fill={fill} aria-hidden="true" class:list={[variant === 'mark' ? 'h-full w-auto' : sm ? 'h-9 w-auto' : 'h-14 w-auto']}>
-    <path d="M218 272 432 6h88l76 140-96-28-83 8L300 272z" />
-    <path d="M356 272c24-57 114-82 184-72 60 8 100 35 115 74l-55-12c-20-27-60-34-100-32-60 5-100 20-144 42z" />
-    <path d="M380 190c50-40 140-55 200-30 60 20 105 55 116 102-26-37-66-62-121-72-55-12-135-20-195 0z" />
-  </svg>
+<span class:list={['inline-flex flex-col items-center leading-none', className]} role="img" aria-label="البرز خودرو ALBORZ AUTO">
+  <svg viewBox={viewBox} fill={fill} aria-hidden="true" class:list={[variant === 'mark' ? 'h-full w-auto' : sm ? 'h-9 w-auto' : 'h-14 w-auto']}><path fill-rule="evenodd" d={d} /></svg>
   {variant !== 'mark' && (
     <>
       <span class:list={['font-extrabold text-white', sm ? 'mt-1 text-lg' : 'mt-2 text-2xl']} style="font-weight:800">البرز خودرو</span>
