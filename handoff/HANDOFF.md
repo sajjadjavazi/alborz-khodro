@@ -1,7 +1,7 @@
 # HANDOFF — current state (update at the end of EVERY session)
 
 ## Status
-- Current stage: **Stage 05 DONE** (next: Stage 06)
+- Current stage: **Stage 06 DONE** (release v0.1.0-preview; next: client data, scenes G1-G8, real domain)
 - Last updated: 2026-11-30 by Claude Code, Stage 03c completed.
 - Repo: https://github.com/sajjadjavazi/alborz-khodro (private; first push done in Stage 01).
 - Local URL: http://localhost:4321 (`cd web && npm run dev`); specimen at /dev/fonts/
@@ -37,9 +37,12 @@
 - [x] Stage 05 contact + form + PHP + FAQ/privacy/404. /contact/ cards (Todo where data missing), route buttons (Neshan/Balad/Google from site.geo, Todo until set; no iframe), ContactForm (F1-F3,F5-F7: Persian digit normalisation, inline Persian errors, focus first invalid, success state, ?service= and ?brand= pre-select, dev mock). public/api/contact.php + config.example.php + README.md (honeypot, 3s min time, 5/hour/IP file rate limit, Origin check, leads.csv, plain-text mail). /faq/ already done in Stage 03, /privacy/ drafted, 404 links home/services/contact. QA: qa/screenshots/05/ (node scripts/shots-05.mjs against dev server 4321). Verified in dev: pre-select, errors, success.
   - **PHP untested locally** (php not installed; contact.php never executed, not even a syntax check). Test on the host after configuring config.php, or install PHP and run php -S localhost:8080 -t dist.
   - Production build only proves the form posts to /api/contact.php; the fetch path is not exercised (dev mocks it).
+- [x] Stage 06 SEO/perf/a11y/QA/release. Lighthouse mobile (preview build): / perf 95, a11y 100, BP 100, SEO 100 (LCP 2.8s, CLS 0); /equipment/road-simulator/ 100/100/100/100 (LCP 0.8s); /contact/ 100/100/100/100. Brief targets (perf>=90, SEO 100, a11y>=95, BP>=95) met. Fixed: carousel dots now 24px hit targets (target-size), heading jumps on /services/ and /equipment/ (sr-only h2), robots.txt is now generated from SITE_URL (src/pages/robots.txt.ts). New scripts: npm run audit (SEO, JSON-LD parse, headings, Arabic ي/ك, ZWNJ, dev pages, sitemap), npm run contrast (all token pairs pass AA; red-600 icons 3.97 vs 3 needed), node scripts/a11y-walk.mjs (focus ring on every stop, no keyboard trap, form labels + aria-live), npm run release -> release/alborz-khodro-YYYYMMDD.zip (dist + DEPLOY.md, git-ignored). docs/05 got the todo list grouped by page. Lighthouse JSON in qa/lighthouse/.
+  - **Before the real release**: set SITE_URL when building (current zip has the placeholder domain alborz-khodro.example), fill client data, create api/config.php on the host. See web/DEPLOY.md.
+  - Not done: PHP still untested locally; dist/fonts also ships unused Readex Pro files (small, BACKLOG); home LCP 2.8s is the hero image.
 
 ## Next step
-**Run Stage 06 (effort: Medium).**
+Wait for client data (docs/05) and scene images G1-G8 (docs/06), then rebuild with SITE_URL and deploy per web/DEPLOY.md.
 
 ## Open questions (for Sajjad / client)
 1. «تعمیرگاه مجاز» claim — confirm with client before using on site (legal). Until then: «تخصصی».

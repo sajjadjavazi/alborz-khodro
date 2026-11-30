@@ -51,3 +51,5 @@ Lovable (Claude plugin) evaluated 2026-11-30: not used for v1 (React SPA, Lovabl
 
 - [Stage 05] Contact form must pre-select the service from ?service=<slug> (services page links already pass it). Verify after the form exists.
 - [Stage 04] Equipment pages show ImageSlot until scene images G2-G5 are generated; brands page models list is one model per brand (full list is a Todo note).
+
+- [Stage 06] Remove unused Readex Pro font files from public/fonts (only Estedad is used). Home LCP 2.8s is the hero image: revisit when scene G1 exists.

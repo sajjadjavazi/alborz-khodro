@@ -13,7 +13,10 @@
     "todo": "node scripts/list-todos.mjs",
     "lint:copy": "node scripts/lint-copy.mjs",
     "prebuild": "npm run lint:copy",
-    "cars": "node scripts/process-cars.mjs prep && node scripts/cutout-batch.mjs && node scripts/process-cars.mjs compose"
+    "cars": "node scripts/process-cars.mjs prep && node scripts/cutout-batch.mjs && node scripts/process-cars.mjs compose",
+    "audit": "node scripts/audit.mjs",
+    "contrast": "node scripts/contrast.mjs",
+    "release": "npm run build && npm run audit && node scripts/release.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

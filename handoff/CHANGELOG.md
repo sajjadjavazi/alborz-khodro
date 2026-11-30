@@ -78,3 +78,6 @@
 
 ## Stage 05: contact, form, PHP, privacy, 404
 - Added ContactForm.astro, src/scripts/contact-form.ts, public/api/{contact.php,config.example.php,README.md}; rewrote contact and privacy pages; 404 links; scripts/shots-05.mjs.
+
+## Stage 06: SEO, QA, release (v0.1.0-preview)
+- Added audit, contrast, a11y-walk, release scripts and DEPLOY.md; generated robots.txt; fixed dots target size and heading order; todo list added to docs/05.

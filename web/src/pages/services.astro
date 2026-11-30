@@ -9,6 +9,7 @@ const origin = (Astro.site ?? new URL('https://alborz-khodro.example')).origin;
 ---
 <PageLayout title="خدمات" seoTitle="خدمات تعمیرگاه تخصصی خودروهای چینی" description="خدمات البرز خودرو: تعمیرات مکانیکی، برق، جلوبندی، صافکاری و نقاشی، لوازم یدکی اورجینال، سرویس دوره‌ای و عیب‌یابی تخصصی." intro="همهٔ خدمات تعمیر و سرویس خودروهای چینی در یک مکان." jsonLd={allServiceSchemas(origin)}>
   <Section>
+    <h2 class="sr-only">فهرست خدمات</h2>
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:gap-4">
       {services.map((s) => <ServiceCard service={s} href={`/contact/?service=${s.slug}#form`} showText cta />)}
     </div>
