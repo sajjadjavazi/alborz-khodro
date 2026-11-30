@@ -1,0 +1,16 @@
+---
+import Todo from './Todo.astro';
+import { isTodo, type Todo as TodoT } from '../data/types';
+import { faNum } from '../lib/faNum';
+interface Stat { value: TodoT<string | number>; label: string }
+interface Props { items: Stat[]; class?: string }
+const { items, class: className = '' } = Astro.props;
+---
+<dl class:list={['grid grid-cols-2 gap-4 lg:grid-cols-4', className]}>
+  {items.map((s) => (
+    <div class="bg-navy-800 p-5 text-center ring-1 ring-white/10 clip-cut">
+      <dt class="order-2 mt-1 text-sm text-steel-300">{s.label}</dt>
+      <dd class="text-4xl font-extrabold text-white" style="font-weight:800">{isTodo(s.value) ? <Todo>{faNum('۰۰')}</Todo> : faNum(s.value)}</dd>
+    </div>
+  ))}
+</dl>

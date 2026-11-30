@@ -1,0 +1,15 @@
+---
+// G2: mobile bottom bar (≤768px). Hidden on /contact/.
+import Icon from './icons/Icon.astro';
+import { telHref } from '../lib/contact';
+const hide = Astro.url.pathname.startsWith('/contact');
+const tel = telHref();
+---
+{!hide && (
+  <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/10 bg-navy-950/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+    {tel
+      ? <a href={tel} class="flex min-h-12 items-center justify-center gap-2 bg-white/10 font-bold text-white"><Icon name="phone" size={20} /> تماس</a>
+      : <a href="/contact/" class="flex min-h-12 items-center justify-center gap-2 bg-white/10 font-bold text-white"><Icon name="phone" size={20} /> تماس</a>}
+    <a href="/contact/#form" class="clip-cut flex min-h-12 items-center justify-center gap-2 bg-red-600 font-bold text-white"><Icon name="chat" size={20} /> درخواست مشاوره</a>
+  </div>
+)}

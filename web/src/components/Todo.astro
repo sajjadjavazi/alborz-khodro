@@ -1,0 +1,10 @@
+---
+// G5: visibly marks client data that is still missing (dev AND prod, so the client sees gaps).
+interface Props { label?: string; class?: string; block?: boolean }
+const { label = 'به‌زودی', class: className = '', block = false } = Astro.props;
+const Tag = block ? 'div' : 'span';
+---
+<Tag class:list={['todo-mark relative border border-dashed border-red-500/70 bg-red-600/5 px-2', block ? 'block py-2' : 'inline-block', className]} data-todo>
+  <span class="ms-0 me-2 inline-block bg-red-600 px-1.5 text-[0.65rem] font-bold leading-5 text-white align-middle">{label}</span>
+  <slot />
+</Tag>

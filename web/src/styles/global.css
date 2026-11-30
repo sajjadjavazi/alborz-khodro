@@ -72,6 +72,18 @@ html {
 
 h1, h2, h3 { line-height: 1.35; }
 
+/* Signature angled corner (buttons/cards) */
+.clip-cut { clip-path: var(--cut); }
+
+/* Brand logos: white monochrome on navy, original colors on hover/focus of a .group parent */
+.logo-mono { filter: brightness(0) invert(1); opacity: 0.85; transition: filter 0.3s, opacity 0.3s; }
+.group:hover .logo-mono, .group:focus-visible .logo-mono, a:hover > .logo-mono, a:focus-visible .logo-mono { filter: none; opacity: 1; }
+
+/* Visually hidden (skip-link etc.) */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
 ::selection { background: var(--color-red-600); color: #fff; }
 
 :focus-visible {

@@ -29,3 +29,11 @@ Lovable (Claude plugin) evaluated 2026-11-30: not used for v1 (React SPA, Lovabl
 - Logo SVGs are an approximate hand-traced placeholder (see `web/src/assets/brand/logo-reference.png`); replace with client vector. `logo-full.svg` uses system-font text (only `Logo.astro` uses live brand font).
 - `web/scripts/sample-colors.mjs` is a one-off; can be deleted later.
 - Add `web/public/og-default.png`, `robots.txt`, `site.webmanifest` (later stages).
+
+## Added in Stage 02
+- Credits line for CC BY-SA car photos (author list in assets-source/cars/SOURCES.md) — footer or /brands/.
+- Find/ask client for: JAC J7 photo, Fownix FX photo, Fownix logo, higher-res Exeed logo (current 538px).
+- Some car photos show license plates / busy backgrounds → replace with clean studio shots when available.
+- og-default.png is Latin-only (system fonts); regenerate with Persian text + Estedad in Stage 06.
+- `npx astro check` not installed (needs @astrojs/check + typescript) — consider adding in Stage 06.
+- ContactForm component → Stage 05.

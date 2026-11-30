@@ -1,0 +1,14 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/Section.astro';
+import FaqList from '../components/FaqList.astro';
+import { faq } from '../data/faq';
+import { faqSchema } from '../lib/schema';
+---
+<PageLayout title="سوالات متداول" seoTitle="سوالات متداول" description="پاسخ پرسش‌های رایج دربارهٔ خدمات، تجهیزات، هزینه و نوبت‌دهی در تعمیرگاه تخصصی البرز خودرو." intro="پاسخ پرسش‌های پرتکرار شما." jsonLd={[faqSchema(faq.flatMap((g) => g.items))]}>
+  <Section tone="deep">
+    <div class="grid max-w-3xl gap-10">
+      {faq.map((g) => (<div><h2 class="mb-4 text-[length:var(--text-h3)] font-bold text-red-500">{g.group}</h2><FaqList items={g.items} /></div>))}
+    </div>
+  </Section>
+</PageLayout>

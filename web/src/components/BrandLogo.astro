@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import type { Brand } from '../data/brands';
+// tone 'mono-light': white monochrome (for navy), original colors on hover/focus of a parent `.group`.
+// tone 'color': original colors always. Box has a fixed height so all logos align; logoScale gives optical balance.
+interface Props { brand: Brand; tone?: 'mono-light' | 'color'; height?: number; class?: string }
+const { brand, tone = 'mono-light', height = 40, class: className = '' } = Astro.props;
+const logo = brand.logo;
+// Multi-tone logos lose their detail when flattened to white: show them in color on a light chip instead.
+const plate = !!brand.plate && tone === 'mono-light';
+const effTone = plate ? 'color' : tone;
+const h = Math.round(height * (brand.logoScale ?? 1));
+const w = logo ? Math.round((logo.width / logo.height) * h) : 0;
+---
+<span class:list={['inline-flex items-center justify-center', plate && 'rounded-sm bg-white px-2', className]} style={`height:${height}px`}>
+  {logo
+    ? <Image src={logo} alt={`لوگوی ${brand.nameFa}`} width={w} height={h} loading="lazy" decoding="async" style={`height:${h}px;width:auto;max-width:100%`} class:list={['object-contain', effTone === 'mono-light' && 'logo-mono']} />
+    : <span dir="ltr" lang="en" class="font-extrabold tracking-wider text-white/90" style={`font-size:${Math.round(height * 0.5)}px`}>{brand.nameEn.toUpperCase()}</span>}
+</span>

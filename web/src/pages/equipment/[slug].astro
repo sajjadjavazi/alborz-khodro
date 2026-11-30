@@ -1,0 +1,17 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Wip from '../../components/Wip.astro';
+import Section from '../../components/Section.astro';
+import { equipment } from '../../data/equipment';
+import { faqSchema } from '../../lib/schema';
+export function getStaticPaths() {
+  return equipment.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<PageLayout title={item.title} seoTitle={item.seo.title} description={item.seo.description} intro={item.short} crumbs={[{ label: 'تجهیزات', href: '/equipment/' }]} jsonLd={[faqSchema(item.faq)]}>
+  <Section tone="deep">
+    <p class="max-w-2xl text-steel-300">{item.problem}</p>
+  </Section>
+  <Wip note="صفحهٔ کامل این دستگاه در مرحلهٔ ۴ ساخته می‌شود." />
+</PageLayout>

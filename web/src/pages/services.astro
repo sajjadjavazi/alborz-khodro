@@ -1,0 +1,13 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/Section.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Wip from '../components/Wip.astro';
+import { services } from '../data/services';
+import { allServiceSchemas } from '../lib/schema';
+const origin = (Astro.site ?? new URL('https://alborz-khodro.example')).origin;
+---
+<PageLayout title="خدمات" seoTitle="خدمات تعمیرگاه تخصصی خودروهای چینی" description="خدمات البرز خودرو: تعمیرات مکانیکی، برق، جلوبندی، صافکاری و نقاشی، لوازم یدکی اورجینال، سرویس دوره‌ای و عیب‌یابی تخصصی." intro="همهٔ خدمات تعمیر و سرویس خودروهای چینی در یک مکان." jsonLd={allServiceSchemas(origin)}>
+  <Section tone="deep"><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map((s) => <ServiceCard service={s} href="/contact/#form" />)}</div></Section>
+  <Wip note="جزئیات هر خدمت در مراحل بعدی اضافه می‌شود." />
+</PageLayout>

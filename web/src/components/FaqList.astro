@@ -1,0 +1,15 @@
+---
+interface Props { items: { q: string; a: string }[]; tone?: 'navy' | 'mist'; class?: string }
+const { items, tone = 'navy', class: className = '' } = Astro.props;
+---
+<div class:list={['grid gap-3', className]}>
+  {items.map((it) => (
+    <details class:list={['group', tone === 'navy' ? 'bg-navy-800 ring-1 ring-white/10' : 'bg-white ring-1 ring-ink/10']}>
+      <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 p-4 font-bold [&::-webkit-details-marker]:hidden">
+        <span>{it.q}</span>
+        <span class="grid size-7 shrink-0 place-items-center bg-red-600 text-white transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class:list={['px-4 pb-4', tone === 'navy' ? 'text-steel-300' : 'text-ink/75']}>{it.a}</p>
+    </details>
+  ))}
+</div>

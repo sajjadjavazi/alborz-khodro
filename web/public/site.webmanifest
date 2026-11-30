@@ -1,0 +1,11 @@
+{
+  "name": "البرز خودرو",
+  "short_name": "البرز خودرو",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16154A",
+  "theme_color": "#16154A",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

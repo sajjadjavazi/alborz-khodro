@@ -8,3 +8,8 @@ release/
 private-data/
 *.log
 .DS_Store
+assets-source/cars/*.jpg
+assets-source/cars/*.png
+assets-source/cars/*.webp
+assets-source/logos/
+assets-source/*.log

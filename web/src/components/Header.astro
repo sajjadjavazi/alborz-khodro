@@ -1,0 +1,30 @@
+---
+import { mainNav } from '../data/nav';
+import Container from './Container.astro';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import Icon from './icons/Icon.astro';
+import MobileMenu from './MobileMenu.astro';
+import { telHref, phoneDisplay } from '../lib/contact';
+const path = Astro.url.pathname;
+const tel = telHref(); const shown = phoneDisplay();
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="sticky top-0 z-50 border-b border-white/10 bg-navy-950/90 backdrop-blur">
+  <Container class="flex h-16 items-center justify-between gap-4 lg:h-20">
+    <a href="/" class="shrink-0" aria-label="البرز خودرو — صفحه اصلی"><span class="block h-10 lg:hidden"><Logo variant="mark" class="h-10" /></span><span class="hidden lg:block"><Logo variant="full" size="sm" /></span></a>
+    <nav aria-label="منوی اصلی" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {mainNav.map((n) => (
+          <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} class:list={['relative inline-flex min-h-11 items-center px-3 font-bold transition-colors hover:text-red-500', isActive(n.href) ? 'text-red-500' : 'text-white']}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      {tel
+        ? <Button href={tel} size="sm" class="hidden sm:inline-flex"><Icon name="phone" size={18} /> <span dir="ltr">{shown}</span></Button>
+        : <Button href="/contact/#form" size="sm" class="hidden sm:inline-flex"><Icon name="chat" size={18} /> درخواست مشاوره</Button>}
+      <MobileMenu />
+    </div>
+  </Container>
+</header>

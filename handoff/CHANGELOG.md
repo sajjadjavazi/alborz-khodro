@@ -16,3 +16,10 @@
 - Color sampling script + logo reference crop; placeholder SVG logo (mark/full/favicon) + `Logo.astro`.
 - `global.css`: theme tokens, RTL base, focus ring, reduced-motion; self-hosted Estedad + Readex Pro.
 - `/dev/fonts/` specimen (dev-only), `faNum.ts`, `npm run todo`, temp `index.astro`.
+
+## 2026-11-30 — Stage 02 (layout system, components, content data)
+- `src/data/*`: site, nav, services (7), equipment (4), brands (8, 7 logos), faq (3×4), lorem, scenes, types (TODO_CLIENT).
+- Assets: 7 official logos + 6 car photos (optimized webp), SOURCES.md for both; helper scripts in `web/scripts/`.
+- `lib/`: seo, schema (AutoRepair/WebSite/BreadcrumbList/FAQPage/Service), contact, faNum.
+- Layouts (Base, Page) + 25 components (Header, MobileMenu, StickyCta, Footer, OpeningBanner, SeoHead, BrandLogo/BrandCard, EquipmentCard, ServiceCard, FaqList, StepList, StatGrid, CtaBand, Breadcrumbs, Todo, ImageSlot, Stripes, Icon …).
+- Stub pages for all routes (+404, equipment/[slug]); `/dev/components/` showcase (dev-only); robots.txt, webmanifest, og-default.png.

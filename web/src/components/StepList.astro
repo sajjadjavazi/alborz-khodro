@@ -1,0 +1,13 @@
+---
+import { faNum } from '../lib/faNum';
+interface Props { steps: string[]; tone?: 'navy' | 'mist'; class?: string }
+const { steps, tone = 'navy', class: className = '' } = Astro.props;
+---
+<ol class:list={['grid gap-4 sm:grid-cols-2 lg:grid-cols-4', className]}>
+  {steps.map((s, i) => (
+    <li class:list={['relative flex gap-4 p-5 clip-cut', tone === 'navy' ? 'bg-navy-800 ring-1 ring-white/10' : 'bg-white ring-1 ring-ink/10']}>
+      <span class="text-4xl font-extrabold leading-none text-red-600" style="font-weight:800" aria-hidden="true">{faNum(i + 1)}</span>
+      <span class="font-bold">{s}</span>
+    </li>
+  ))}
+</ol>

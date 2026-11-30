@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { Equipment } from '../data/equipment';
+import { scenes } from '../data/scenes';
+import ImageSlot from './ImageSlot.astro';
+import Icon from './icons/Icon.astro';
+import Badge from './Badge.astro';
+interface Props { item: Equipment; large?: boolean; class?: string }
+const { item, large = false, class: className = '' } = Astro.props;
+const scene = scenes[item.scene];
+---
+<a href={`/equipment/${item.slug}/`} class:list={['group clip-cut relative flex flex-col overflow-hidden bg-navy-800 ring-1 ring-white/10 transition duration-300 hover:shadow-[0_0_44px_-8px_rgba(227,18,30,.6)]', large && 'md:flex-row', className]}>
+  <div class:list={['relative overflow-hidden', large ? 'md:w-3/5' : '']}>
+    {scene
+      ? <Image src={scene} alt={item.title} widths={[480, 800, 1200]} sizes={large ? '(min-width:768px) 40vw, 90vw' : '(min-width:1024px) 25vw, 90vw'} class="aspect-video h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+      : <ImageSlot label={`تصویر ${item.title}`} ratio="16/9" icon="engine" class="h-full w-full" />}
+    {item.featured && <Badge tone="red" class="absolute start-3 top-3">دستگاه شاخص</Badge>}
+  </div>
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <span dir="ltr" lang="en" class="text-xs font-bold tracking-[0.2em] text-red-500 text-start">{item.titleEn.toUpperCase()}</span>
+    <h3 class:list={['font-extrabold', large ? 'text-[length:var(--text-h2)]' : 'text-[length:var(--text-h3)]']} style="font-weight:800">{item.title}</h3>
+    <p class="text-sm text-steel-300">{item.short}</p>
+    <span class="mt-auto inline-flex items-center gap-2 pt-2 font-bold text-white">بیشتر بدانید <Icon name="arrow-left" size={18} class="transition group-hover:-translate-x-1" /></span>
+  </div>
+</a>

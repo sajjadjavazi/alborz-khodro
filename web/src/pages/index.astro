@@ -1,22 +1,21 @@
 ---
-import '../styles/global.css';
-import Logo from '../components/Logo.astro';
-import { faNum } from '../lib/faNum';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Stripes from '../components/Stripes.astro';
+import Button from '../components/Button.astro';
+import Badge from '../components/Badge.astro';
+import Wip from '../components/Wip.astro';
+import { site } from '../data/site';
 ---
-<!doctype html>
-<html lang="fa" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>البرز خودرو | تعمیرگاه تخصصی خودروهای چینی</title>
-  </head>
-  <body class="min-h-screen bg-navy-800 text-white grid place-items-center text-center p-6">
-    <main class="flex flex-col items-center gap-8">
-      <Logo class="scale-125" />
-      <h1 class="font-extrabold text-[length:var(--text-h1)]" style="font-weight:800">تعمیرگاه تخصصی خودروهای چینی</h1>
-      <p class="text-steel-300">مرحلهٔ {faNum(1)} — راه‌اندازی پروژه</p>
-      <span class="bg-red-600 px-6 py-2 font-bold" style="clip-path:var(--cut)">تماس بگیرید</span>
-    </main>
-  </body>
-</html>
+<BaseLayout title={site.tagline} description="البرز خودرو؛ تعمیرگاه تخصصی خودروهای چینی در کرج، مجهز به دستگاه‌های پیشرفته: شبیه‌ساز جاده، رسوب‌زدای موتور، کاتالیزشور و رادیاتورشور.">
+  <section class="relative overflow-hidden bg-navy-900 py-20 md:py-28">
+    <Stripes class="absolute inset-y-0 start-0 h-full w-40 opacity-40 md:w-80" glow />
+    <Container class="relative">
+      <h1 class="max-w-3xl text-[length:var(--text-display)] font-extrabold" style="font-weight:800">تعمیرگاه تخصصی خودروهای چینی</h1>
+      <p class="mt-4 max-w-xl text-steel-300">البرز خودرو — مجهز به پیشرفته‌ترین تجهیزات عیب‌یابی و سرویس</p>
+      <div class="mt-6 flex flex-wrap gap-3"><Badge>تجهیزات مدرن</Badge><Badge>قطعات اورجینال</Badge><Badge>متخصص خودروهای چینی</Badge></div>
+      <div class="mt-8"><Button href="/contact/#form" size="lg">درخواست مشاوره</Button></div>
+    </Container>
+  </section>
+  <Wip note="صفحهٔ اصلی کامل در مرحلهٔ ۳ ساخته می‌شود." />
+</BaseLayout>

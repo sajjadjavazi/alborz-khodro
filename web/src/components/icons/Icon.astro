@@ -1,0 +1,9 @@
+---
+import { iconPaths } from './paths';
+interface Props { name: string; size?: number; class?: string; flip?: boolean }
+const { name, size = 24, class: className = '', flip = false } = Astro.props;
+const d = iconPaths[name] ?? iconPaths.check;
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class:list={[className, flip && '-scale-x-100']}>
+  <path d={d} />
+</svg>

@@ -1,0 +1,10 @@
+---
+// Signature "speed stripes": parallel red diagonal bars. Slant mirrors for RTL (top toward the left).
+interface Props { class?: string; count?: 2 | 3; glow?: boolean }
+const { class: className = '', count = 3, glow = false } = Astro.props;
+const bars = count === 3 ? [0, 34, 56] : [0, 34];
+const widths = count === 3 ? [22, 12, 6] : [22, 10];
+---
+<svg viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" class:list={['pointer-events-none', className]} style={glow ? 'filter:drop-shadow(0 0 14px rgba(227,18,30,.55))' : undefined}>
+  {bars.map((x, i) => <polygon points={`${x + widths[i]},0 ${x},100 ${x + 18},100 ${x + widths[i] + 18},0`} fill="#E3121E" />)}
+</svg>
