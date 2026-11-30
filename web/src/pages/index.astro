@@ -1,21 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Container from '../components/Container.astro';
-import Stripes from '../components/Stripes.astro';
-import Button from '../components/Button.astro';
-import Badge from '../components/Badge.astro';
-import Wip from '../components/Wip.astro';
-import { site } from '../data/site';
+import Hero from '../components/home/Hero.astro';
+import BrandStrip from '../components/home/BrandStrip.astro';
+import ModelsCarousel from '../components/home/ModelsCarousel.astro';
+import FeaturedEquipment from '../components/home/FeaturedEquipment.astro';
+import ServicesBento from '../components/home/ServicesBento.astro';
+import WhyUs from '../components/home/WhyUs.astro';
+import Process from '../components/home/Process.astro';
+import Stats from '../components/home/Stats.astro';
+import FaqTeaser from '../components/home/FaqTeaser.astro';
+import CtaBand from '../components/CtaBand.astro';
 ---
-<BaseLayout title={site.tagline} description="البرز خودرو؛ تعمیرگاه تخصصی خودروهای چینی در کرج، مجهز به دستگاه‌های پیشرفته: شبیه‌ساز جاده، رسوب‌زدای موتور، کاتالیزشور و رادیاتورشور.">
-  <section class="relative overflow-hidden bg-navy-900 py-20 md:py-28">
-    <Stripes class="absolute inset-y-0 start-0 h-full w-40 opacity-40 md:w-80" glow />
-    <Container class="relative">
-      <h1 class="max-w-3xl text-[length:var(--text-display)] font-extrabold" style="font-weight:800">تعمیرگاه تخصصی خودروهای چینی</h1>
-      <p class="mt-4 max-w-xl text-steel-300">البرز خودرو — مجهز به پیشرفته‌ترین تجهیزات عیب‌یابی و سرویس</p>
-      <div class="mt-6 flex flex-wrap gap-3"><Badge>تجهیزات مدرن</Badge><Badge>قطعات اورجینال</Badge><Badge>متخصص خودروهای چینی</Badge></div>
-      <div class="mt-8"><Button href="/contact/#form" size="lg">درخواست مشاوره</Button></div>
-    </Container>
-  </section>
-  <Wip note="صفحهٔ اصلی کامل در مرحلهٔ ۳ ساخته می‌شود." />
+<BaseLayout
+  rawTitle="البرز خودرو | تعمیرگاه تخصصی خودروهای چینی در کرج"
+  description="تعمیرگاه تخصصی خودروهای چینی در کرج؛ تعمیر چری، جیلی مونجارو و هاوال H6 با شبیه‌ساز جاده، رسوب‌زدای موتور و کاتالیزشور در البرز خودرو."
+>
+  <Hero />
+  <BrandStrip />
+  <ModelsCarousel />
+  <FeaturedEquipment />
+  <ServicesBento />
+  <WhyUs />
+  <Process />
+  <Stats />
+  <FaqTeaser />
+  <CtaBand />
 </BaseLayout>

@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Container from '../Container.astro';
+import Button from '../Button.astro';
+import Badge from '../Badge.astro';
+import Stripes from '../Stripes.astro';
+import ImageSlot from '../ImageSlot.astro';
+import Icon from '../icons/Icon.astro';
+import { scenes } from '../../data/scenes';
+import { telHref } from '../../lib/contact';
+const tel = telHref();
+const scene = scenes.G1;
+---
+<section class="relative isolate overflow-hidden bg-navy-900">
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(70%_80%_at_20%_30%,rgba(44,42,120,.55),transparent_70%)]"></div>
+  <Stripes class="absolute inset-y-0 start-0 -z-10 h-full w-32 opacity-35 md:w-72" glow />
+  <Container class="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-24">
+    <div>
+      <p class="mb-4 inline-flex items-center gap-2 text-sm font-bold text-red-400">
+        <span class="h-0.5 w-8 bg-red-600"></span> اتو سرویس مجهز · کرج
+      </p>
+      <h1 class="text-[length:var(--text-display)] font-extrabold" style="font-weight:800">
+        تعمیرگاه تخصصی <span class="text-red-500">خودروهای چینی</span>
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-steel-300">البرز خودرو — مجهز به پیشرفته‌ترین تجهیزات عیب‌یابی و سرویس</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/contact/#form" size="lg">درخواست مشاوره <Icon name="arrow-left" size={20} /></Button>
+        <Button href={tel ?? '/contact/'} variant="outline" size="lg" class="text-white"><Icon name="phone" size={20} /> تماس با ما</Button>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-2">
+        <li><Badge><Icon name="gauge" size={16} /> تجهیزات مدرن</Badge></li>
+        <li><Badge><Icon name="shield" size={16} /> قطعات اورجینال</Badge></li>
+        <li><Badge><Icon name="car" size={16} /> متخصص خودروهای چینی</Badge></li>
+      </ul>
+    </div>
+    <div class="relative">
+      <div class="clip-cut relative overflow-hidden shadow-[0_0_60px_-10px_rgba(227,18,30,.45)] ring-1 ring-white/10">
+        {scene
+          ? <Image src={scene} alt="مکانیک البرز خودرو کنار خودرو در سالن تعمیرگاه" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 92vw" class="aspect-[4/5] w-full object-cover sm:aspect-[16/10] lg:aspect-[4/5]" loading="eager" fetchpriority="high" />
+          : <ImageSlot label="عکس سالن تعمیرگاه (مکانیک کنار خودرو)" ratio="4/3" class="w-full lg:aspect-[4/5]" />}
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-900/70 via-transparent to-transparent"></div>
+      </div>
+    </div>
+  </Container>
+</section>

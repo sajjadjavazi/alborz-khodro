@@ -20,3 +20,6 @@
 | D17 | 2026-11-30 | Icons: own hand-drawn 24px stroke set (`components/icons/paths.ts` + `Icon.astro`), no third-party license | Zero attribution/licence risk |
 | D18 | 2026-11-30 | `ContactForm` component deferred to Stage 05 (form logic lives there). `lib/contact.ts` centralises tel/phone display; header, mobile menu, sticky bar, footer, CtaBand and AutoRepair schema all read `site.ts` | Single source for NAP |
 | D19 | 2026-11-30 | Windows curl needs `--ssl-no-revoke`; Node scripts use `NODE_OPTIONS=--use-system-ca`. Commons API rate-limits (retry with delay) | Env quirk for future asset fetches |
+| D20 | 2026-11-30 | Added contrast tokens `--color-red-400 #ff5a63` (small text on navy) and `--color-red-700 #c40f1a` (small text on light); `red-500/600` stay for large text/fills only | Lighthouse color-contrast flagged 3.7–4.4:1 |
+| D21 | 2026-11-30 | Home `<title>` set via new `rawTitle` prop (SeoHead/BaseLayout) to match spec «البرز خودرو \| تعمیرگاه تخصصی خودروهای چینی در کرج» | Spec wording differs from the «page \| brand» pattern |
+| D22 | 2026-11-30 | Marquee track forced `direction:ltr` (loop = translateX(-50%) of two copies); duplicate copy hidden + aria-hidden; under reduced-motion becomes a centered wrap | RTL would reverse the loop math |

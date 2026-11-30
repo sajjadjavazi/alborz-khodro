@@ -8,7 +8,7 @@ const tones = { navy: 'bg-navy-900 text-white', deep: 'bg-navy-950 text-white', 
   <Container class={containerClass}>
     {(heading || eyebrow) && (
       <header class="mb-8 max-w-3xl md:mb-12">
-        {eyebrow && <p class:list={['mb-2 text-sm font-bold', tone === 'mist' ? 'text-red-600' : 'text-red-500']}>{eyebrow}</p>}
+        {eyebrow && <p class:list={['mb-2 text-sm font-bold', tone === 'mist' ? 'text-red-700' : 'text-red-400']}>{eyebrow}</p>}
         {heading && <h2 id={id ? `${id}-title` : undefined} class="text-[length:var(--text-h2)] font-extrabold" style="font-weight:800">{heading}</h2>}
         {intro && <p class:list={['mt-3', tone === 'mist' ? 'text-ink/70' : 'text-steel-300']}>{intro}</p>}
       </header>

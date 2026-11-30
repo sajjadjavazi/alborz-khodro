@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
 import OpeningBanner from '../components/OpeningBanner.astro';
 import { autoRepairSchema, websiteSchema } from '../lib/schema';
-interface Props { title?: string; description?: string; path?: string; image?: string; noindex?: boolean; jsonLd?: Record<string, unknown>[] }
+interface Props { title?: string; rawTitle?: string; description?: string; path?: string; image?: string; noindex?: boolean; jsonLd?: Record<string, unknown>[] }
 const { jsonLd = [], ...seo } = Astro.props;
 const origin = (Astro.site ?? new URL('https://alborz-khodro.example')).origin;
 const global = Astro.url.pathname === '/' ? [autoRepairSchema(origin), websiteSchema(origin)] : [];

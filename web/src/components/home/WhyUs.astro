@@ -1,0 +1,21 @@
+---
+import Section from '../Section.astro';
+import Icon from '../icons/Icon.astro';
+const points = [
+  { icon: 'car', title: 'تخصص در خودروهای چینی', text: 'تمرکز ما فقط روی خودروهای چینی است؛ از چری و جیلی تا هاوال و بایک.' },
+  { icon: 'gauge', title: 'تجهیزات روز دنیا', text: 'تجربهٔ کیفیت با تکنولوژی روز دنیا؛ دستگاه‌های پیشرفته برای هر عیب.' },
+  { icon: 'shield', title: 'قطعات اورجینال', text: 'لوازم یدکی اورجینال متناسب با مدل خودروی شما.' },
+  { icon: 'check', title: 'شفافیت هزینه', text: 'پس از عیب‌یابی دقیق، هزینه را با شما هماهنگ می‌کنیم؛ دیگه هزینه اضافی نمی‌کنی.' },
+];
+---
+<Section tone="navy" id="why" eyebrow="چرا البرز خودرو" heading="تعمیری که دقیق، شفاف و تخصصی است">
+  <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    {points.map((p) => (
+      <li class="relative border-t-2 border-red-600 pt-5">
+        <Icon name={p.icon} size={32} class="mb-4 text-red-500" />
+        <h3 class="text-[length:var(--text-h3)] font-bold">{p.title}</h3>
+        <p class="mt-2 text-sm text-steel-300">{p.text}</p>
+      </li>
+    ))}
+  </ul>
+</Section>

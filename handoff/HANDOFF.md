@@ -1,8 +1,8 @@
 # HANDOFF — current state (update at the end of EVERY session)
 
 ## Status
-- Current stage: **Stage 02 — DONE** (next: Stage 03)
-- Last updated: 2026-11-30 by Claude Code — Stage 02 completed.
+- Current stage: **Stage 03 — DONE** (next: Stage 04)
+- Last updated: 2026-11-30 by Claude Code — Stage 03 completed.
 - Repo: https://github.com/sajjadjavazi/alborz-khodro (private; first push done in Stage 01).
 - Local URL: http://localhost:4321 (`cd web && npm run dev`); specimen at /dev/fonts/
 
@@ -15,9 +15,12 @@
   - Font verdict: Readex Pro Persian glyphs + digits OK; Estedad OK too. **Chosen: Estedad** as `--font-brand` (D11); Sajjad can override.
   - Logo is an approximate placeholder (BACKLOG).
 - [x] Stage 02: data files, layouts, 25 components, stub pages for all routes, `/dev/components/` showcase, brand logos (7/8) + car photos (6/8), lib/seo+schema+contact. Build passes (15 pages, no /dev/). Verified: mobile menu (open/Esc/trap/scroll-lock), phone in `site.ts` propagates to header/menu/sticky/CtaBand/schema.
+- [x] Stage 03: home page, 9 sections + models carousel (components/home/). Lighthouse mobile (preview build): **Perf 98, A11y 100, BP 100, SEO 100**; LCP 1.9s, CLS 0. Checked at 375px: no horizontal scroll; footer/banner tap targets raised to 44px.
+  - **Placeholders to review**: hero image (G1 missing → ImageSlot), equipment images (G2–G5 → ImageSlot), JAC J7 + Fownix FX photos, Fownix logo (text tile), all 4 stats (Todo), phone/address/hours (Todo in footer; CTA hides phone until set), «برای اولین بار در استان البرز» claim on desilting machine (unconfirmed), «اتو سرویس مجهز · کرج» hero eyebrow, WhyUs copy (generic, from brand data), FAQ teaser answers.
+  - Home has no desktop (≥1024px) visual check yet beyond Lighthouse — please eyeball on localhost at 1280px.
 
 ## Next step
-Run Stage 03 (effort: **High**): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-03-home.md exactly.`
+Run Stage 04 (effort: Medium): `Read CLAUDE.md and handoff/HANDOFF.md, then execute docs/prompts/stage-04-inner-pages.md exactly.`
 
 ## Open questions (for Sajjad / client)
 1. «تعمیرگاه مجاز» claim — confirm with client before using on site (legal). Until then: «تخصصی».

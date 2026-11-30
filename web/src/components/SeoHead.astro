@@ -1,9 +1,9 @@
 ---
 import { buildTitle, buildDescription, absoluteUrl } from '../lib/seo';
 import { site } from '../data/site';
-interface Props { title?: string; description?: string; path?: string; image?: string; noindex?: boolean; jsonLd?: Record<string, unknown>[] }
-const { title, description, path = Astro.url.pathname, image = '/og-default.png', noindex = false, jsonLd = [] } = Astro.props;
-const fullTitle = buildTitle(title);
+interface Props { title?: string; rawTitle?: string; description?: string; path?: string; image?: string; noindex?: boolean; jsonLd?: Record<string, unknown>[] }
+const { title, rawTitle, description, path = Astro.url.pathname, image = '/og-default.png', noindex = false, jsonLd = [] } = Astro.props;
+const fullTitle = rawTitle ?? buildTitle(title);
 const desc = buildDescription(description);
 const canonical = absoluteUrl(path, Astro.site);
 const ogImage = absoluteUrl(image, Astro.site);

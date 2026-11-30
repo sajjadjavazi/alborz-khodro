@@ -41,6 +41,8 @@
   --color-navy-700: #2c2a78;
   --color-red-600: #e3121e;
   --color-red-500: #f0323c;
+  --color-red-400: #ff5a63; /* small text on navy (AA) */
+  --color-red-700: #c40f1a; /* small text on light (AA) */
   --color-ink: #0b0b14;
   --color-mist: #f4f5fa;
   --color-steel-300: #a9adc8;
@@ -100,3 +102,18 @@ h1, h2, h3 { line-height: 1.35; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Brand-logo marquee (CSS only). Track holds two identical copies; shifting -50% loops seamlessly. */
+.marquee { direction: ltr; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { width: auto; flex-wrap: wrap; justify-content: center; animation: none; }
+  .marquee__dup { display: none; }
+}
+
+/* Horizontal scroll-snap carousel */
+.snap-row { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; padding-block: 0.5rem 1.25rem; scrollbar-width: thin; scrollbar-color: var(--color-red-600) transparent; }
+.snap-row > * { scroll-snap-align: start; flex: 0 0 auto; }
